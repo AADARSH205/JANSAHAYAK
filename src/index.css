@@ -1,0 +1,130 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", "Noto Sans Devanagari", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --color-forest: #173B35;
+  --color-forest-hover: #112C27;
+  --color-emerald-brand: #21865D;
+  --color-emerald-brand-hover: #1A6E4C;
+  --color-canvas: #F5F7F2;
+  --color-surface: #FFFFFF;
+  --color-saffron: #F2B544;
+  --color-ink: #26343B;
+  --color-muted: #68777B;
+  --color-border-soft: #E6EBE5;
+}
+
+:root {
+  --js-forest: #173B35;
+  --js-green: #21865D;
+  --js-bg: #F5F7F2;
+  --js-card: #FFFFFF;
+  --js-saffron: #F2B544;
+  --js-text: #26343B;
+  --js-text-secondary: #68777B;
+  --js-border: #E6EBE5;
+}
+
+html.high-contrast {
+  --js-bg: #FFFFFF;
+  --js-card: #FFFFFF;
+  --js-text: #0F171A;
+  --js-text-secondary: #26343B;
+  --js-border: #26343B;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    font-size: 16px;
+  }
+
+  html.text-large {
+    font-size: 17.5px;
+  }
+
+  html.text-xlarge {
+    font-size: 19px;
+  }
+
+  body {
+    background-color: var(--js-bg);
+    color: var(--js-text);
+    font-family: var(--font-sans);
+    line-height: 1.55;
+  }
+
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2.5px solid #173B35;
+    outline-offset: 2px;
+  }
+}
+
+html.high-contrast .bg-\[\#F5F7F2\] {
+  background-color: #FFFFFF !important;
+}
+
+html.high-contrast .text-\[\#68777B\] {
+  color: #26343B !important;
+}
+
+html.high-contrast .border-\[\#E6EBE5\] {
+  border-color: #26343B !important;
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media print {
+  body {
+    background: #FFFFFF !important;
+    color: #26343B !important;
+  }
+
+  aside,
+  header,
+  nav,
+  footer,
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only-clean {
+    box-shadow: none !important;
+    border-color: #CBD5E1 !important;
+  }
+}

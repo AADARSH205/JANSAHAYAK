@@ -1,0 +1,6 @@
+{
+  "name": "JANSAHAYAK",
+  "description": "Government schemes in your language — multilingual eligibility check, document upload, and application tracking.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
