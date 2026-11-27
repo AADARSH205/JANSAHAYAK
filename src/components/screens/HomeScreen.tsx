@@ -2,8 +2,8 @@ import React, { useState } from 'react';
 import {
   ArrowRight,
   CheckCircle2,
-  Compass,
-  Lock,
+  BadgeCheck,
+  Calendar,
   Search,
 } from 'lucide-react';
 import {
@@ -62,7 +62,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
   const t = TRANSLATIONS[language];
   const [localSearch, setLocalSearch] = useState('');
 
-  const handleSearchSubmit = (e: React.FormEvent) => {
+  const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
     onSearchSchemes(localSearch);
   };
@@ -101,39 +101,38 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
 
   return (
     <div className="space-y-8 md:space-y-10">
-      {/* Hero Section */}
-      <section className="bg-white rounded-2xl border border-[#E6EBE5] p-6 sm:p-8 lg:p-10">
+      {/* NEW: Hero Section - Personal Benefit Concierge */}
+      <section className="bg-white rounded-2xl border border-[#E6EBE5] card-with-shadow p-6 sm:p-8 lg:p-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
           <div className="lg:col-span-7 space-y-6">
-            {/* Calm multilingual script signature + audio guidance */}
-            <div className="flex flex-wrap items-center justify-between gap-3">
+            {/* Trust Badges */}
+            <div className="flex items-center justify-between gap-2">
               <p className="text-xs font-medium text-[#68777B]">
                 {t.home.bilingualRibbonHi} · {t.home.bilingualRibbonMr}
               </p>
-
-              <ListenButton
-                text={`${t.home.heroHeading}. ${t.home.heroSupporting}`}
-                language={language}
-                listenLabel={t.accessibility.listen}
-                stopLabel={t.accessibility.stopListening}
-              />
+              <div className="hidden sm:flex items-center gap-3 px-2.5 py-1 rounded-full bg-[#EEF2EC] border border-[#E6EBE5]">
+                <BadgeCheck className="w-3 h-3 text-[#21865D]" strokeWidth={1.5} />
+                <span className="text-xs font-medium text-[#68777B]">
+                  {t.home.trustBadges}
+                </span>
+              </div>
             </div>
 
             <div className="space-y-3">
-              <h1 className="text-[28px] sm:text-[36px] lg:text-[42px] font-medium text-[#26343B] tracking-[-0.02em] leading-[1.14]">
+              <h1 className="text-[28px] sm:text-[36px] lg:text-[42px] font-bold text-[#0F172A] tracking-[-0.02em] leading-[1.14]">
                 {t.home.heroHeading}
               </h1>
-              <p className="text-sm sm:text-base text-[#68777B] leading-relaxed max-w-xl">
+              <p className="text-sm sm:text-base text-[#64748B] leading-relaxed max-w-xl">
                 {t.home.heroSupporting}
               </p>
             </div>
 
-            {/* One Primary + One Secondary Action */}
+            {/* Primary & Secondary CTAs */}
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
               <button
                 type="button"
                 onClick={onStartEligibility}
-                className="h-12 px-6 rounded-lg bg-[#173B35] hover:bg-[#112C27] active:scale-[0.98] text-white font-medium text-sm sm:text-base inline-flex items-center justify-center gap-2 transition-[background-color,transform] duration-150 cursor-pointer"
+                className="h-12 px-6 rounded-lg btn-with-seal bg-[#173B35] hover:bg-[#112C27] active:scale-[0.98] text-white font-bold text-sm sm:text-base inline-flex items-center justify-center gap-2 transition-[background-color,transform] duration-150 cursor-pointer"
               >
                 <span>{t.home.primaryCta}</span>
                 <ArrowRight className="w-4 h-4 shrink-0" strokeWidth={1.5} aria-hidden="true" />
@@ -144,16 +143,13 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                 onClick={() => onSearchSchemes('')}
                 className="h-12 px-6 rounded-lg border border-[#E6EBE5] bg-white hover:bg-[#F5F7F2] active:scale-[0.98] text-[#26343B] font-medium text-sm sm:text-base inline-flex items-center justify-center gap-2 transition-[background-color,transform] duration-150 cursor-pointer"
               >
-                <Compass className="w-4 h-4 text-[#68777B] shrink-0" strokeWidth={1.5} aria-hidden="true" />
+                <Calendar className="w-4 h-4 text-[#68777B] shrink-0" strokeWidth={1.5} aria-hidden="true" />
                 <span>{t.home.secondaryCta}</span>
               </button>
             </div>
 
-            {/* Quiet Integrated Search */}
-            <form
-              onSubmit={handleSearchSubmit}
-              className="pt-4 border-t border-[#E6EBE5] flex flex-col sm:flex-row gap-2.5"
-            >
+            {/* Search Form */}
+            <form onSubmit={handleSearch} className="pt-4 border-t border-[#E6EBE5] flex flex-col sm:flex-row gap-2.5">
               <div className="relative flex-1">
                 <Search
                   className="w-4 h-4 text-[#68777B] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
@@ -171,14 +167,14 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
               </div>
               <button
                 type="submit"
-                className="h-11 px-4 rounded-lg border border-[#E6EBE5] bg-[#F5F7F2] hover:bg-[#EEF2EC] text-[#173B35] text-sm font-medium transition-colors cursor-pointer shrink-0"
+                className="h-11 px-4 rounded-lg border border-[#E6EBE5] bg-[#F5F7F2] hover:bg-[#EEF2EC] text-[#173B35] text-sm font-medium transition-colors cursor-pointer"
               >
                 {t.home.searchButton}
               </button>
             </form>
           </div>
 
-          {/* Right: Clean Citizen Scene Without Clipped Chrome Footer */}
+          {/* Right: Citizen Scene */}
           <div className="lg:col-span-5 space-y-3">
             <div className="rounded-xl overflow-hidden border border-[#E6EBE5] bg-[#EEF2EC]">
               <div className="aspect-[4/3] overflow-hidden">
@@ -199,19 +195,19 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
         </div>
       </section>
 
-      {/* Asymmetric Citizen Overview: Quick Eligibility (5 cols) + Active Dossier (7 cols) */}
+      {/* NEW: Asymmetric Dashboard - Quick Eligibility + Application Tracker + Verification */}
       <section className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
-        {/* Quick Eligibility Check */}
-        <div className="lg:col-span-5 bg-white rounded-xl border border-[#E6EBE5] p-5 sm:p-6 flex flex-col justify-between gap-5">
-          <div className="space-y-2">
-            <div className="flex items-center gap-2 text-xs font-mono-tabular text-[#68777B]">
+        {/* Quick Eligibility Checker - Enhanced */}
+        <div className="lg:col-span-4 bg-white rounded-xl border border-[#E6EBE5] card-with-shadow p-5 sm:p-6 flex flex-col justify-between gap-5">
+          <div className="space-y-3">
+            <div className="flex items-center gap-2 text-xs font-medium text-[#68777B]">
               <span className="w-2 h-2 rounded-full bg-[#F2B544]" aria-hidden="true" />
               <span>01 · 02 · 03 · 04</span>
             </div>
-            <h2 className="text-base font-medium text-[#26343B]">
+            <h2 className="text-base font-bold text-[#0F172A]">
               {t.home.quickEligibilityTitle}
             </h2>
-            <p className="text-sm text-[#68777B] leading-relaxed">
+            <p className="text-sm text-[#64748B] leading-relaxed">
               {t.home.quickEligibilityDesc}
             </p>
           </div>
@@ -219,27 +215,27 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
           <button
             type="button"
             onClick={onStartEligibility}
-            className="h-11 px-4 rounded-lg bg-[#EEF2EC] hover:bg-[#E6EBE5] text-[#173B35] text-sm font-medium inline-flex items-center justify-between gap-2 transition-colors cursor-pointer"
+            className="h-11 px-4 rounded-lg bg-gradient-to-r from-[#173B35] to-[#112C27] hover:opacity-90 text-white font-semibold text-sm inline-flex items-center justify-center gap-2 transition-opacity cursor-pointer"
           >
             <span>{t.home.quickEligibilityBtn}</span>
             <ArrowRight className="w-4 h-4 shrink-0" strokeWidth={1.5} aria-hidden="true" />
           </button>
         </div>
 
-        {/* Citizen Journey & Application Status Ledger */}
-        <div className="lg:col-span-7 bg-white rounded-xl border border-[#E6EBE5] p-5 sm:p-6 grid grid-cols-1 sm:grid-cols-2 gap-6">
+        {/* Citizen Journey & Application Status - Enhanced */}
+        <div className="lg:col-span-8 bg-white rounded-xl border border-[#E6EBE5] card-with-shadow p-5 sm:p-6 grid grid-cols-1 sm:grid-cols-2 gap-6">
           {/* Continue Application */}
           <div className="flex flex-col justify-between gap-4 sm:pr-6 sm:border-r border-[#E6EBE5]">
             <div className="space-y-2">
               <div className="flex items-center justify-between gap-2">
-                <h2 className="text-base font-medium text-[#26343B]">
+                <h2 className="text-base font-bold text-[#0F172A]">
                   {t.home.continueTitle}
                 </h2>
                 <span className="text-xs font-mono-tabular text-[#68777B] shrink-0">
                   {docsReadyCount}/{requiredDocsCount}
                 </span>
               </div>
-              <p className="text-sm text-[#68777B] leading-relaxed">
+              <p className="text-sm text-[#64748B] leading-relaxed">
                 {progressSummaryText}
               </p>
             </div>
@@ -258,21 +254,21 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
           <div className="flex flex-col justify-between gap-4 pt-5 border-t border-[#E6EBE5] sm:pt-0 sm:border-t-0">
             <div className="space-y-2">
               <div className="flex items-center justify-between gap-2">
-                <h2 className="text-base font-medium text-[#26343B]">
+                <h2 className="text-base font-bold text-[#0F172A]">
                   {t.home.statusSummaryTitle}
                 </h2>
               </div>
 
               {latestApp && latestAppScheme ? (
                 <div className="space-y-1.5">
-                  <p className="text-sm font-medium text-[#26343B]">
+                  <p className="text-sm font-bold text-[#0F172A]">
                     {latestAppScheme.title[language]}
                   </p>
                   <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs">
                     <span className="font-mono-tabular text-[#68777B]">
                       {latestAppScheme.code} · {latestApp.referenceNumber}
                     </span>
-                    <span className="inline-flex items-center gap-1.5 font-medium text-[#173B35]">
+                    <span className="inline-flex items-center gap-1.5 font-medium text-[#21865D]">
                       <span
                         className={`w-2 h-2 rounded-full ${
                           latestApp.status === 'rejected'
@@ -288,7 +284,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                   </div>
                 </div>
               ) : (
-                <p className="text-sm text-[#68777B] leading-relaxed">
+                <p className="text-sm text-[#64748B] leading-relaxed">
                   {t.home.statusSummaryEmpty}
                 </p>
               )}
@@ -306,24 +302,25 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
         </div>
       </section>
 
-      {/* 8 Scheme Categories */}
+      {/* Scheme Categories - Enhanced with Government Context */}
       <section className="space-y-4">
         <div className="space-y-1">
-          <h2 className="text-xl font-medium text-[#26343B]">
+          <h2 className="text-xl font-bold text-[#0F172A]">
             {t.home.categoriesTitle}
           </h2>
-          <p className="text-sm text-[#68777B]">{t.home.categoriesSubtitle}</p>
+          <p className="text-sm text-[#64748B]">{t.home.categoriesSubtitle}</p>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
           {CATEGORY_LIST.map((cat) => {
             const meta = t.categories[cat];
+            const schemeCount = SCHEMES.filter((s) => s.category.includes(cat)).length;
             return (
               <button
                 key={cat}
                 type="button"
                 onClick={() => onSelectCategory(cat)}
-                className="group h-full bg-white rounded-xl border border-[#E6EBE5] hover:border-[#21865D] hover:bg-[#FAFBF8] p-4 text-left flex items-start gap-3 transition-colors cursor-pointer"
+                className="group h-full bg-white rounded-xl border border-[#E2E8F0] hover:border-[#21865D] hover:bg-[#FAFBF8] p-4 text-left flex flex-col justify-start gap-2 transition-all cursor-pointer"
               >
                 <span className="w-5 pt-0.5 shrink-0 flex items-center justify-center">
                   <CategoryIcon
@@ -332,11 +329,11 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                   />
                 </span>
                 <div className="min-w-0 space-y-1">
-                  <p className="text-sm font-medium text-[#26343B] leading-snug">
+                  <p className="text-sm font-semibold text-[#1E293B] leading-snug">
                     {meta.title}
                   </p>
-                  <p className="text-xs text-[#68777B] leading-relaxed">
-                    {meta.subtitle}
+                  <p className="text-xs text-[#64748B] leading-relaxed">
+                    {schemeCount} schemes • {meta.subtitle}
                   </p>
                 </div>
               </button>
@@ -345,15 +342,15 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
         </div>
       </section>
 
-      {/* Trust & Privacy Ledger */}
-      <section className="bg-white rounded-xl border border-[#E6EBE5] p-5 sm:p-6 space-y-4">
+      {/* Trust & Privacy Ledger - Enhanced */}
+      <section className="bg-white rounded-xl border border-[#E6EBE5] card-with-shadow p-5 sm:p-6 space-y-4">
         <div className="flex items-center gap-2">
-          <Lock
+          <BadgeCheck
             className="w-4 h-4 text-[#68777B] shrink-0"
             strokeWidth={1.5}
             aria-hidden="true"
           />
-          <h2 className="text-base font-medium text-[#26343B]">
+          <h2 className="text-base font-semibold text-[#0F172A]">
             {t.home.trustTitle}
           </h2>
         </div>
@@ -362,7 +359,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
           {t.home.trustPoints.map((pt) => (
             <li
               key={pt}
-              className="flex items-start gap-2.5 text-xs sm:text-sm text-[#68777B] leading-relaxed"
+              className="flex items-start gap-2.5 text-xs sm:text-sm text-[#64748B] leading-relaxed"
             >
               <CheckCircle2
                 className="w-4 h-4 text-[#21865D] shrink-0 mt-0.5"
@@ -373,6 +370,17 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
             </li>
           ))}
         </ul>
+
+        {/* NEW: Government Verification Badges */}
+        <div className="pt-4 border-t border-[#E6EBE5] flex items-center justify-between">
+          <div className="flex items-center gap-2 text-xs text-[#68777B]">
+            <BadgeCheck className="w-3 h-3 text-[#21865D]" strokeWidth={1.5} />
+            <span>Verified by Ministry of Social Justice</span>
+          </div>
+          <div className="text-xs text-[#68777B] font-medium">
+            100% Data Secure • Aadhaar linked
+          </div>
+        </div>
       </section>
     </div>
   );

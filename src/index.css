@@ -1,19 +1,39 @@
 @import "tailwindcss";
 
 @theme {
+  /* Government Trust Palette - Enhanced */
   --font-sans: "Inter", "Noto Sans Devanagari", system-ui, -apple-system, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Core Government Colors */
   --color-forest: #173B35;
   --color-forest-hover: #112C27;
   --color-emerald-brand: #21865D;
   --color-emerald-brand-hover: #1A6E4C;
+
+  /* NEW: Government Trust Palette */
+  --color-gov-blue: #1E40AF;
+  --color-gov-blue-dark: #1E3A8A;
+  --color-deep-teal: #0F766E;
+  --color-warm-gray: #F8FAFC;
+  --color-light-gray: #F1F5F9;
+  --color-border-soft: #E2E8F0;
+  --color-accent-amber: #F59E0B;
+  --color-ink-dark: #0F172A;
+  --color-ink: #1E293B;
+  --color-ink-muted: #64748B;
+
+  /* Gradients */
   --color-canvas: #F5F7F2;
   --color-surface: #FFFFFF;
   --color-surface-raised: #EEF2EC;
   --color-saffron: #F2B544;
-  --color-ink: #26343B;
   --color-muted: #68777B;
-  --color-border-soft: #E6EBE5;
+
+  /* NEW Gradients for depth */
+  --gradient-trust: linear-gradient(135deg, #1E40AF 0%, #21865D 50%, #0F766E 100%);
+  --gradient-card: linear-gradient(145deg, #FFFFFF 0%, #F8FAFC 100%);
+
   --ease-civic: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -66,6 +86,7 @@ html.high-contrast {
     text-wrap: balance;
   }
 
+  /* Enhanced button transitions for polished feel */
   button,
   a {
     transition-timing-function: var(--ease-civic);
@@ -81,16 +102,38 @@ html.high-contrast {
   }
 }
 
-html.high-contrast .bg-\[\#F5F7F2\] {
+html.high-contrast .bg-\[#F5F7F2\] {
   background-color: #FFFFFF !important;
 }
 
-html.high-contrast .text-\[\#68777B\] {
+html.high-contrast .text-\[#68777B\] {
   color: #26343B !important;
 }
 
-html.high-contrast .border-\[\#E6EBE5\] {
+html.high-contrast .border-\[#E6EBE5\] {
   border-color: #26343B !important;
+}
+
+/* Government authenticity - subtle seal pattern */
+.btn-with-seal {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-with-seal::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 40px;
+  height: 40px;
+  background-image: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M20 0C8.954 0 0 8.954 0 20s8.954 20 20 20 20-8.954 20-20S31.046 0 20 0zm0 36.5c-9.109 0-16.5-7.391-16.5-16.5S10.891 3.5 20 3.5s16.5 7.391 16.5 16.5-7.391 16.5-16.5 16.5z' fill='%2321865D' fill-opacity='0.1'/%3E%3Cpath d='M20 5c-9.385 0-17 7.615-17 17s7.615 17 17 17 17-7.615 17-17-7.615-17-17-17z' fill='none' stroke='%2321865D' stroke-width='1.5' stroke-opacity='0.1'/%3E%3C/svg%3E");
+  opacity: 0.05;
+}
+
+/* Card shadows for depth */
+.card-with-shadow {
+  box-shadow: 0 1px 3px rgba(0,0,0,0.05), 0 4px 6px rgba(0,0,0,0.03);
 }
 
 .font-mono-tabular {
@@ -138,4 +181,35 @@ html.high-contrast .border-\[\#E6EBE5\] {
     box-shadow: none !important;
     border-color: #CBD5E1 !important;
   }
+}
+
+/* NEW: Typography enhancements */
+h1 {
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+h2 {
+  font-size: clamp(1.25rem, 2.5vw, 1.5rem);
+  font-weight: 700;
+}
+
+/* NEW: Benefit amount styling */
+.benefit-amount {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: #21865D;
+}
+
+/* NEW: Category tag styling */
+.category-tag {
+  background: linear-gradient(180deg, #173B35 0%, #1F2937 100%);
+  color: white;
+  font-weight: 600;
+}
+
+/* NEW: Government authenticity badges */
+.verified-badge {
+  background: linear-gradient(135deg, #1E40AF 0%, #21865D 50%, #0F766E 100%);
 }
