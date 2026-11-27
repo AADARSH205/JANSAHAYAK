@@ -91,7 +91,7 @@ export const AccessibleModal: React.FC<AccessibleModalProps> = ({
       <div
         ref={dialogRef}
         tabIndex={-1}
-        className={`bg-white rounded-3xl border border-slate-200 w-full ${maxWidthClass} max-h-[88vh] overflow-y-auto shadow-2xl outline-none`}
+        className={`bg-white rounded-2xl border border-[#E6EBE5] w-full ${maxWidthClass} max-h-[88vh] overflow-y-auto shadow-[0_12px_32px_rgba(23,59,53,0.12)] outline-none`}
       >
         {children}
       </div>

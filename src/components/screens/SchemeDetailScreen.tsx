@@ -109,16 +109,16 @@ export const SchemeDetailScreen: React.FC<SchemeDetailScreenProps> = ({
         </div>
 
         <div className="space-y-2">
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-[#26343B]">
+          <h1 className="text-2xl sm:text-[32px] font-medium tracking-[-0.015em] leading-[1.18] text-[#26343B]">
             {formatSchemeTitle(scheme, language)}
           </h1>
-          <p className="text-sm font-semibold text-[#21865D]">
+          <p className="text-sm font-medium text-[#21865D]">
             {scheme.department[language]}
           </p>
         </div>
 
         <div className="space-y-2 pt-2">
-          <h2 className="text-xs font-bold uppercase tracking-wide text-[#68777B]">
+          <h2 className="text-xs font-medium text-[#68777B]">
             {t.detail.overviewTitle}
           </h2>
           <p className="text-sm sm:text-base text-[#26343B] leading-relaxed">
@@ -141,10 +141,10 @@ export const SchemeDetailScreen: React.FC<SchemeDetailScreenProps> = ({
       >
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div className="space-y-1">
-            <p className="text-xs font-bold uppercase tracking-wide text-[#173B35]">
+            <p className="text-xs font-medium text-[#173B35]">
               {t.detail.eligibilitySummaryTitle}
             </p>
-            <h2 className="text-base sm:text-lg font-extrabold text-[#26343B]">
+            <h2 className="text-base sm:text-lg font-semibold text-[#26343B]">
               {t.results.statusBadges[evaluation.status]}
             </h2>
           </div>
@@ -152,7 +152,7 @@ export const SchemeDetailScreen: React.FC<SchemeDetailScreenProps> = ({
           <button
             type="button"
             onClick={onOpenEligibilityWizard}
-            className="min-h-[38px] px-3.5 py-1.5 rounded-lg bg-white border border-[#E6EBE5] text-xs font-bold text-[#173B35] hover:bg-[#F5F7F2] cursor-pointer"
+            className="h-9 px-3.5 rounded-lg bg-white border border-[#E6EBE5] text-xs font-medium text-[#173B35] hover:bg-[#F5F7F2] cursor-pointer"
           >
             {wizardCompleted
               ? t.results.editAnswersBtn
@@ -411,7 +411,7 @@ export const SchemeDetailScreen: React.FC<SchemeDetailScreenProps> = ({
         <button
           type="button"
           onClick={() => onStartApplication(scheme.id)}
-          className="min-h-[50px] px-6 py-3 rounded-xl bg-[#F2B544] hover:bg-[#E5A736] text-[#173B35] font-extrabold text-sm sm:text-base inline-flex items-center justify-center gap-2 cursor-pointer shrink-0"
+          className="h-12 px-6 rounded-lg bg-[#F2B544] hover:bg-[#E5A736] text-[#173B35] font-semibold text-sm sm:text-base inline-flex items-center justify-center gap-2 cursor-pointer shrink-0"
         >
           <span>{t.detail.startYourAppCta}</span>
           <ArrowRight className="w-4 h-4" aria-hidden="true" />

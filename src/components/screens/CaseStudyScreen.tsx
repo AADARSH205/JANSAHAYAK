@@ -52,17 +52,17 @@ export const CaseStudyScreen: React.FC<CaseStudyScreenProps> = ({
           <button
             type="button"
             onClick={() => window.print()}
-            className="min-h-[42px] px-4 py-2 rounded-xl border border-[#E6EBE5] bg-white hover:bg-[#F5F7F2] text-sm font-semibold text-[#26343B] inline-flex items-center gap-2 cursor-pointer"
+            className="h-10 px-4 rounded-lg border border-[#E6EBE5] bg-white hover:bg-[#F5F7F2] text-sm font-medium text-[#26343B] inline-flex items-center gap-2 cursor-pointer"
           >
-            <Printer className="w-4 h-4 text-[#21865D]" aria-hidden="true" />
+            <Printer className="w-4 h-4 text-[#68777B]" strokeWidth={1.5} aria-hidden="true" />
             <span>{t.caseStudy.printBtn}</span>
           </button>
           <button
             type="button"
             onClick={onBackToApp}
-            className="min-h-[42px] px-4 py-2 rounded-xl bg-[#173B35] hover:bg-[#112C27] text-white text-sm font-semibold inline-flex items-center gap-2 cursor-pointer"
+            className="h-10 px-4 rounded-lg bg-[#173B35] hover:bg-[#112C27] text-white text-sm font-medium inline-flex items-center gap-2 cursor-pointer"
           >
-            <ArrowLeft className="w-4 h-4" aria-hidden="true" />
+            <ArrowLeft className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
             <span>{t.caseStudy.backToApp}</span>
           </button>
         </div>
@@ -71,7 +71,7 @@ export const CaseStudyScreen: React.FC<CaseStudyScreenProps> = ({
       {/* Hero Header */}
       <header className="bg-white rounded-2xl border border-[#E6EBE5] overflow-hidden print-only-clean">
         <div className="p-6 sm:p-8 space-y-3">
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-[#26343B] leading-tight">
+          <h1 className="text-2xl sm:text-[32px] font-medium tracking-[-0.015em] text-[#26343B] leading-tight">
             {t.caseStudy.title}
           </h1>
           <p className="text-sm sm:text-base text-[#68777B] leading-relaxed">

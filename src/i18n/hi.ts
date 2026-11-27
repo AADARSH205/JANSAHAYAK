@@ -7,7 +7,7 @@ export const hi: TranslationDictionary = {
       'JanSahayak एक स्वतंत्र हैकाथॉन प्रोटोटाइप है, यह कोई आधिकारिक सरकारी पोर्टल नहीं है।',
     simulatedDemoTag: 'सिम्युलेटेड डेमो',
     illustrativeTag: 'उदाहरण डेमो सामग्री',
-    tagline: 'सरकारी योजनाएँ, अब आपकी भाषा में।',
+    tagline: 'सरकारी योजनाएँ, अब आपकी भाषा में',
   },
   nav: {
     home: 'होम',
@@ -128,29 +128,29 @@ export const hi: TranslationDictionary = {
     },
   },
   home: {
-    coreMessage: 'सरकारी योजनाएँ, अब आपकी भाषा में।',
-    bilingualRibbonHi: 'Government schemes, made simple for everyone.',
-    bilingualRibbonMr: 'सरकारी योजना, आता तुमच्या भाषेत.',
-    heroHeading: 'सरकारी लाभ पाना अब बेहद आसान होना चाहिए।',
+    coreMessage: 'सरकारी योजनाएँ, अब आपकी भाषा में',
+    bilingualRibbonHi: 'Government schemes, made simple for everyone',
+    bilingualRibbonMr: 'सरकारी योजना, आता तुमच्या भाषेत',
+    heroHeading: 'सरकारी लाभ पाना अब आसान होना चाहिए',
     heroSupporting:
       'अपनी ज़रूरत से मेल खाने वाली सरकारी योजनाएँ खोजें। पात्रता को आसान शब्दों में समझें, दस्तावेज़ तैयार करें और अपने आवेदन की स्थिति देखें — वह भी अपनी भाषा में।',
     primaryCta: 'मेरे लिए योजनाएँ खोजें',
     secondaryCta: 'सभी योजनाएँ देखें',
-    searchPlaceholder: 'योजना का नाम, लाभ या श्रेणी खोजें (जैसे: छात्रवृत्ति, किसान, स्वास्थ्य)...',
+    searchPlaceholder: 'योजना या लाभ खोजें',
     searchButton: 'खोजें',
     categoriesTitle: 'श्रेणी के अनुसार खोजें',
     categoriesSubtitle: 'वह विषय चुनें जो आज आपकी ज़रूरत से जुड़ा है',
     quickEligibilityTitle: 'समझ नहीं आ रहा कि कौन-सी योजना सही है?',
     quickEligibilityDesc:
-      'अपने काम, राज्य और पारिवारिक आय से जुड़े 4 आसान चरण पूरे करें और तुरंत उपयुक्त योजनाएँ देखें।',
+      'अपने काम, राज्य और पारिवारिक आय से जुड़े 4 आसान चरण पूरे करें और तुरंत उपयुक्त योजनाएँ देखें',
     quickEligibilityBtn: '2-मिनट पात्रता जाँच शुरू करें',
     continueTitle: 'जहाँ छोड़ा था, वहाँ से जारी रखें',
-    continueWizardDesc: 'आपने पात्रता जाँच शुरू की थी (चरण {step} / 4)।',
-    continueDocsDesc: 'दस्तावेज़ तैयारी प्रगति ({count} / {total} तैयार)।',
-    continueSchemeDesc: 'चयनित योजना आवेदन के लिए तैयार है।',
+    continueWizardDesc: 'पात्रता जाँच प्रगति पर (चरण {step} / 4)',
+    continueDocsDesc: 'दस्तावेज़ तैयारी प्रगति ({count} / {total} तैयार)',
+    continueSchemeDesc: 'चयनित योजना दस्तावेज़ जाँच के लिए तैयार',
     resumeBtn: 'यात्रा जारी रखें',
-    statusSummaryTitle: 'आवेदन स्थिति सारांश',
-    statusSummaryEmpty: 'अभी कोई डेमो आवेदन शुरू नहीं किया गया है। शुरुआत करने के लिए योजनाएँ देखें।',
+    statusSummaryTitle: 'नवीनतम आवेदन',
+    statusSummaryEmpty: 'अभी कोई डेमो आवेदन नहीं है',
     viewApplicationsBtn: 'मेरे आवेदन देखें',
     trustTitle: 'आपकी गोपनीयता और विश्वास सर्वोपरि है',
     trustPoints: [
@@ -160,9 +160,9 @@ export const hi: TranslationDictionary = {
     ],
   },
   wizard: {
-    title: 'आइए आपके लिए सही योजनाएँ खोजें।',
+    title: 'आइए आपके लिए सही योजनाएँ खोजें',
     subtitle:
-      'हम एक समय में केवल 1-2 आसान प्रश्न पूछते हैं और बताते हैं कि यह जानकारी क्यों ज़रूरी है।',
+      'हम एक समय में केवल 1-2 आसान प्रश्न पूछते हैं और बताते हैं कि यह जानकारी क्यों ज़रूरी है',
     stepOf: 'चरण {current} / {total}',
     progressLabel: 'पात्रता जाँच प्रगति',
     whyWeAskLabel: 'हम यह क्यों पूछते हैं',
@@ -271,7 +271,7 @@ export const hi: TranslationDictionary = {
     validationSelect: 'आगे बढ़ने के लिए कृपया एक विकल्प चुनें।',
   },
   results: {
-    personalizedHeading: 'यहाँ वे योजनाएँ हैं जो आपके लिए उपयुक्त हो सकती हैं।',
+    personalizedHeading: 'आपके लिए उपयुक्त हो सकने वाली योजनाएँ',
     allHeading: 'सरकारी योजनाएँ खोजें',
     personalizedSubtitle:
       'आपके उत्तरों और आधिकारिक नियमों के मिलान के आधार पर क्रमबद्ध। अंतिम पात्रता की पुष्टि आधिकारिक पोर्टल पर करें।',
@@ -282,7 +282,7 @@ export const hi: TranslationDictionary = {
       '4 छोटे प्रश्नों के उत्तर दें और जानें कि आप किन योजनाओं के लिए संभावित रूप से पात्र हैं।',
     personalizeBannerBtn: 'मेरी पात्रता जाँचें',
     editAnswersBtn: 'पात्रता उत्तर बदलें',
-    searchPlaceholder: 'योजना का नाम, लाभ या शब्द खोजें...',
+    searchPlaceholder: 'योजना का नाम या विभाग खोजें',
     filterCategory: 'श्रेणी',
     filterLevel: 'स्तर',
     filterEligibility: 'पात्रता स्थिति',
@@ -320,7 +320,7 @@ export const hi: TranslationDictionary = {
     simplifyModeBadge: 'सरल भाषा व्याख्या सक्रिय',
   },
   documents: {
-    heading: 'आइए आपके दस्तावेज़ तैयार करें।',
+    heading: 'आइए आपके दस्तावेज़ तैयार करें',
     subtitle:
       'चयनित योजना के लिए आवश्यक दस्तावेज़ों की जाँच करें। यह सुरक्षित डेमो आपके ब्राउज़र में ही चलता है।',
     schemeSelectLabel: 'किस योजना के लिए दस्तावेज़ तैयार कर रहे हैं',
@@ -555,7 +555,7 @@ export const hi: TranslationDictionary = {
     beforeLabel: 'कठिन सरकारी भाषा',
     afterLabel: 'आसान शब्दों में अर्थ',
     glossaryTitle: 'आम सरकारी शब्दों का शब्दकोश',
-    glossarySearchPlaceholder: 'कोई शब्द खोजें (जैसे: DBT, 7/12, E-KYC, SECC)...',
+    glossarySearchPlaceholder: 'कोई शब्द खोजें (जैसे DBT, 7/12, e-KYC)',
     glossaryEmpty: 'इस खोज से कोई शब्द नहीं मिला।',
     faqsTitle: 'अक्सर पूछे जाने वाले प्रश्न',
     faqs: [

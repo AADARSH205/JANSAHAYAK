@@ -179,7 +179,7 @@ export const EligibilityWizardScreen: React.FC<
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div className="space-y-1.5">
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-[#26343B]">
+          <h1 className="text-2xl sm:text-[32px] font-medium tracking-[-0.015em] leading-[1.18] text-[#26343B]">
             {t.wizard.title}
           </h1>
           <p className="text-sm text-[#68777B] leading-relaxed">
@@ -206,14 +206,14 @@ export const EligibilityWizardScreen: React.FC<
           {t.wizard.quickDemoLabel}:
         </span>
         {DEMO_PERSONAS.map((persona) => (
-          <button
+            <button
             key={persona.id}
             type="button"
             onClick={() => {
               setStepError(false);
               onApplyPersonaPreset(persona.id);
             }}
-            className="min-h-[34px] px-3 py-1 rounded-lg border border-[#E6EBE5] bg-[#F5F7F2] hover:border-[#21865D] text-xs font-semibold text-[#173B35] cursor-pointer transition-colors"
+            className="min-h-[36px] px-3 py-1 rounded-lg border border-[#E6EBE5] bg-[#F5F7F2] hover:border-[#21865D] text-xs font-medium text-[#173B35] cursor-pointer transition-colors"
           >
             {persona.citizen.name} · {persona.badge[language]}
           </button>
@@ -281,7 +281,7 @@ export const EligibilityWizardScreen: React.FC<
             initial={{ opacity: 0, x: 10 }}
             animate={{ opacity: 1, x: 0 }}
             exit={{ opacity: 0, x: -10 }}
-            transition={{ duration: 0.18 }}
+            transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
             className="space-y-6"
           >
             {/* STEP 1: Occupation */}
@@ -410,7 +410,7 @@ export const EligibilityWizardScreen: React.FC<
                         onChange={(e) =>
                           onUpdateProfile({ state: e.target.value })
                         }
-                        className="w-full min-h-[46px] px-3.5 py-2 rounded-xl border border-[#E6EBE5] bg-[#F5F7F2] text-sm text-[#26343B]"
+                        className="w-full h-11 px-3.5 py-2 rounded-lg border border-[#E6EBE5] bg-[#F5F7F2] text-sm text-[#26343B]"
                       >
                         {INDIAN_STATES.map((st) => (
                           <option key={st} value={st}>
@@ -431,7 +431,7 @@ export const EligibilityWizardScreen: React.FC<
                           onUpdateProfile({ district: e.target.value })
                         }
                         placeholder={t.wizard.districtPlaceholder}
-                        className="w-full min-h-[46px] px-3.5 py-2 rounded-xl border border-[#E6EBE5] bg-[#F5F7F2] text-sm text-[#26343B]"
+                        className="w-full h-11 px-3.5 py-2 rounded-lg border border-[#E6EBE5] bg-[#F5F7F2] text-sm text-[#26343B]"
                       />
                     </label>
                   </div>

@@ -8,7 +8,7 @@ import {
   Filter,
   HelpCircle,
   Search,
-  Sparkles,
+  SlidersHorizontal,
   XCircle,
 } from 'lucide-react';
 import {
@@ -148,7 +148,7 @@ export const SchemesResultsScreen: React.FC<SchemesResultsScreenProps> = ({
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div className="space-y-1.5">
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-[#26343B]">
+          <h1 className="text-2xl sm:text-[32px] font-medium tracking-[-0.015em] leading-[1.18] text-[#26343B]">
             {wizardCompleted
               ? t.results.personalizedHeading
               : t.results.allHeading}
@@ -163,9 +163,9 @@ export const SchemesResultsScreen: React.FC<SchemesResultsScreenProps> = ({
         <button
           type="button"
           onClick={onOpenEligibilityWizard}
-          className="self-start sm:self-auto min-h-[44px] px-4 py-2 rounded-xl border border-[#E6EBE5] bg-white hover:bg-[#F5F7F2] text-[#173B35] text-xs sm:text-sm font-bold inline-flex items-center gap-2 cursor-pointer shrink-0"
+          className="self-start sm:self-auto h-11 px-4 rounded-lg border border-[#E6EBE5] bg-white hover:bg-[#F5F7F2] text-[#173B35] text-xs sm:text-sm font-medium inline-flex items-center gap-2 transition-colors cursor-pointer shrink-0"
         >
-          <Sparkles className="w-4 h-4 text-[#21865D]" aria-hidden="true" />
+          <SlidersHorizontal className="w-4 h-4 text-[#68777B]" strokeWidth={1.5} aria-hidden="true" />
           <span>
             {wizardCompleted
               ? t.results.editAnswersBtn
@@ -209,14 +209,14 @@ export const SchemesResultsScreen: React.FC<SchemesResultsScreenProps> = ({
             onChange={(e) => onChangeSearch(e.target.value)}
             placeholder={t.results.searchPlaceholder}
             aria-label={t.results.searchPlaceholder}
-            className="w-full min-h-[46px] pl-10 pr-4 py-2 rounded-xl border border-[#E6EBE5] bg-[#F5F7F2] text-sm text-[#26343B] placeholder:text-[#68777B]"
+            className="w-full h-11 pl-10 pr-4 py-2 rounded-lg border border-[#E6EBE5] bg-[#F5F7F2] text-sm text-[#26343B] placeholder:text-[#68777B]"
           />
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <label className="block space-y-1">
-            <span className="text-[11px] font-bold text-[#68777B] flex items-center gap-1">
-              <Filter className="w-3 h-3" aria-hidden="true" />
+            <span className="text-xs font-medium text-[#68777B] flex items-center gap-1">
+              <Filter className="w-3.5 h-3.5" strokeWidth={1.5} aria-hidden="true" />
               <span>{t.results.filterCategory}</span>
             </span>
             <select
@@ -224,7 +224,7 @@ export const SchemesResultsScreen: React.FC<SchemesResultsScreenProps> = ({
               onChange={(e) =>
                 onChangeCategory(e.target.value as SchemeCategory | 'all')
               }
-              className="w-full min-h-[42px] px-3 py-1.5 rounded-lg border border-[#E6EBE5] bg-[#F5F7F2] text-xs sm:text-sm text-[#26343B]"
+              className="w-full h-10 px-3 py-1.5 rounded-lg border border-[#E6EBE5] bg-[#F5F7F2] text-xs sm:text-sm text-[#26343B]"
             >
               {ALL_CATEGORIES.map((cat) => (
                 <option key={cat} value={cat}>
@@ -235,7 +235,7 @@ export const SchemesResultsScreen: React.FC<SchemesResultsScreenProps> = ({
           </label>
 
           <label className="block space-y-1">
-            <span className="text-[11px] font-bold text-[#68777B]">
+            <span className="text-xs font-medium text-[#68777B]">
               {t.results.filterLevel}
             </span>
             <select
@@ -243,7 +243,7 @@ export const SchemesResultsScreen: React.FC<SchemesResultsScreenProps> = ({
               onChange={(e) =>
                 setLevelFilter(e.target.value as 'all' | SchemeLevel)
               }
-              className="w-full min-h-[42px] px-3 py-1.5 rounded-lg border border-[#E6EBE5] bg-[#F5F7F2] text-xs sm:text-sm text-[#26343B]"
+              className="w-full h-10 px-3 py-1.5 rounded-lg border border-[#E6EBE5] bg-[#F5F7F2] text-xs sm:text-sm text-[#26343B]"
             >
               <option value="all">{t.common.all}</option>
               <option value="central">{t.common.central}</option>
@@ -252,7 +252,7 @@ export const SchemesResultsScreen: React.FC<SchemesResultsScreenProps> = ({
           </label>
 
           <label className="block space-y-1">
-            <span className="text-[11px] font-bold text-[#68777B]">
+            <span className="text-xs font-medium text-[#68777B]">
               {t.results.filterEligibility}
             </span>
             <select
@@ -260,7 +260,7 @@ export const SchemesResultsScreen: React.FC<SchemesResultsScreenProps> = ({
               onChange={(e) =>
                 setStatusFilter(e.target.value as 'all' | EligibilityStatus)
               }
-              className="w-full min-h-[42px] px-3 py-1.5 rounded-lg border border-[#E6EBE5] bg-[#F5F7F2] text-xs sm:text-sm text-[#26343B]"
+              className="w-full h-10 px-3 py-1.5 rounded-lg border border-[#E6EBE5] bg-[#F5F7F2] text-xs sm:text-sm text-[#26343B]"
             >
               <option value="all">{t.common.all}</option>
               <option value="likely_eligible">
@@ -292,7 +292,7 @@ export const SchemesResultsScreen: React.FC<SchemesResultsScreenProps> = ({
           {[0, 1, 2].map((n) => (
             <div
               key={n}
-              className="bg-white rounded-2xl border border-[#E6EBE5] p-6 space-y-3 animate-pulse"
+              className="bg-white rounded-xl border border-[#E6EBE5] p-6 space-y-3"
             >
               <div className="h-4 w-36 bg-[#E6EBE5] rounded" />
               <div className="h-6 w-2/3 bg-[#E6EBE5] rounded" />

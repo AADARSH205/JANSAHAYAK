@@ -11,7 +11,6 @@ import {
   HelpCircle,
   Printer,
   ShieldAlert,
-  Sparkles,
   XCircle,
 } from 'lucide-react';
 import {
@@ -89,7 +88,7 @@ export const ApplicationsScreen: React.FC<ApplicationsScreenProps> = ({
           <FileSearch className="w-7 h-7" aria-hidden="true" />
         </div>
         <div className="space-y-2">
-          <h1 className="text-2xl font-extrabold text-[#26343B]">
+          <h1 className="text-2xl font-medium tracking-[-0.015em] text-[#26343B]">
             {t.applications.emptyTitle}
           </h1>
           <p className="text-sm text-[#68777B] leading-relaxed">
@@ -220,7 +219,7 @@ export const ApplicationsScreen: React.FC<ApplicationsScreenProps> = ({
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div className="space-y-1.5">
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-[#26343B]">
+          <h1 className="text-2xl sm:text-[32px] font-medium tracking-[-0.015em] leading-[1.18] text-[#26343B]">
             {t.applications.heading}
           </h1>
           <p className="text-sm text-[#68777B] max-w-2xl">
@@ -231,9 +230,9 @@ export const ApplicationsScreen: React.FC<ApplicationsScreenProps> = ({
         <button
           type="button"
           onClick={onDiscoverSchemes}
-          className="self-start sm:self-auto min-h-[44px] px-4 py-2 rounded-xl border border-[#E6EBE5] bg-white hover:bg-[#F5F7F2] text-sm font-semibold text-[#173B35] inline-flex items-center gap-2 cursor-pointer"
+          className="self-start sm:self-auto h-11 px-4 rounded-lg border border-[#E6EBE5] bg-white hover:bg-[#F5F7F2] text-sm font-medium text-[#173B35] inline-flex items-center gap-2 transition-colors cursor-pointer"
         >
-          <Sparkles className="w-4 h-4 text-[#21865D]" aria-hidden="true" />
+          <Compass className="w-4 h-4 text-[#68777B]" strokeWidth={1.5} aria-hidden="true" />
           <span>{t.applications.actions.newApplication}</span>
         </button>
       </div>
@@ -242,6 +241,7 @@ export const ApplicationsScreen: React.FC<ApplicationsScreenProps> = ({
       <div className="bg-white rounded-xl border border-[#E6EBE5] px-4 py-3 flex items-start gap-2.5">
         <ShieldAlert
           className="w-4 h-4 text-[#173B35] shrink-0 mt-0.5"
+          strokeWidth={1.5}
           aria-hidden="true"
         />
         <p className="text-xs sm:text-sm text-[#26343B] font-medium">
@@ -252,7 +252,7 @@ export const ApplicationsScreen: React.FC<ApplicationsScreenProps> = ({
       {/* Application Selector Strip (when multiple apps exist) */}
       {applications.length > 1 && (
         <div className="space-y-2">
-          <p className="text-xs font-bold uppercase tracking-wide text-[#68777B]">
+          <p className="text-xs font-medium text-[#68777B]">
             {t.applications.listTitle} ({applications.length})
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
@@ -368,7 +368,7 @@ export const ApplicationsScreen: React.FC<ApplicationsScreenProps> = ({
             }`}
           >
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <p className="text-xs font-bold uppercase tracking-wide text-[#173B35]">
+              <p className="text-xs font-medium text-[#173B35]">
                 {t.applications.statusLabel} · {statusInfo.label}
               </p>
               <ListenButton
@@ -384,10 +384,10 @@ export const ApplicationsScreen: React.FC<ApplicationsScreenProps> = ({
             </p>
 
             <div className="rounded-xl bg-white border border-[#E6EBE5] p-3.5 space-y-1">
-              <p className="text-[11px] font-bold uppercase tracking-wide text-[#21865D]">
+              <p className="text-xs font-medium text-[#21865D]">
                 {t.applications.nextActionLabel}
               </p>
-              <p className="text-xs sm:text-sm font-semibold text-[#26343B]">
+              <p className="text-xs sm:text-sm font-medium text-[#26343B]">
                 {statusInfo.nextAction}
               </p>
             </div>
@@ -398,10 +398,10 @@ export const ApplicationsScreen: React.FC<ApplicationsScreenProps> = ({
               <button
                 type="button"
                 onClick={() => onOpenDocumentsForScheme(scheme.id)}
-                className="min-h-[44px] px-5 py-2.5 rounded-xl bg-[#173B35] hover:bg-[#112C27] text-white text-xs sm:text-sm font-semibold inline-flex items-center gap-2 cursor-pointer"
+                className="h-11 px-5 rounded-lg bg-[#173B35] hover:bg-[#112C27] text-white text-xs sm:text-sm font-medium inline-flex items-center gap-2 cursor-pointer"
               >
                 <span>{t.applications.actions.goToDocuments}</span>
-                <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                <ArrowRight className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
               </button>
             )}
           </div>
@@ -411,16 +411,16 @@ export const ApplicationsScreen: React.FC<ApplicationsScreenProps> = ({
             <button
               type="button"
               onClick={() => setShowReceiptModal(true)}
-              className="min-h-[46px] px-4 py-2.5 rounded-xl bg-[#173B35] hover:bg-[#112C27] text-white text-xs sm:text-sm font-semibold inline-flex items-center justify-center gap-2 cursor-pointer"
+              className="h-11 px-4 rounded-lg bg-[#173B35] hover:bg-[#112C27] text-white text-xs sm:text-sm font-medium inline-flex items-center justify-center gap-2 cursor-pointer"
             >
-              <Printer className="w-4 h-4 shrink-0" aria-hidden="true" />
+              <Printer className="w-4 h-4 shrink-0" strokeWidth={1.5} aria-hidden="true" />
               <span>{t.applications.actions.viewReceipt}</span>
             </button>
 
             <button
               type="button"
               onClick={() => onOpenSchemeDetails(scheme.id)}
-              className="min-h-[46px] px-4 py-2.5 rounded-xl border border-[#E6EBE5] bg-white hover:bg-[#F5F7F2] text-[#26343B] text-xs sm:text-sm font-semibold cursor-pointer"
+              className="h-11 px-4 rounded-lg border border-[#E6EBE5] bg-white hover:bg-[#F5F7F2] text-[#26343B] text-xs sm:text-sm font-medium cursor-pointer"
             >
               {t.applications.actions.viewScheme}
             </button>
@@ -428,9 +428,9 @@ export const ApplicationsScreen: React.FC<ApplicationsScreenProps> = ({
             <button
               type="button"
               onClick={onOpenHelp}
-              className="min-h-[46px] px-4 py-2.5 rounded-xl border border-[#E6EBE5] bg-white hover:bg-[#F5F7F2] text-[#21865D] text-xs sm:text-sm font-semibold inline-flex items-center justify-center gap-1.5 cursor-pointer"
+              className="h-11 px-4 rounded-lg border border-[#E6EBE5] bg-white hover:bg-[#F5F7F2] text-[#21865D] text-xs sm:text-sm font-medium inline-flex items-center justify-center gap-1.5 cursor-pointer"
             >
-              <HelpCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
+              <HelpCircle className="w-4 h-4 shrink-0" strokeWidth={1.5} aria-hidden="true" />
               <span>{t.applications.actions.contactHelp}</span>
             </button>
           </div>

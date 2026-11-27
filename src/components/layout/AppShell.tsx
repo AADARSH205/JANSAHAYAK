@@ -3,16 +3,16 @@ import {
   BookOpen,
   Check,
   ChevronDown,
-  ClipboardList,
+  ClipboardCheck,
   Compass,
-  FileCheck2,
+  FileText,
+  FolderCheck,
   HelpCircle,
   Home,
   Menu,
   RotateCcw,
   ShieldCheck,
   SlidersHorizontal,
-  Sparkles,
   UserCheck,
   X,
 } from 'lucide-react';
@@ -108,22 +108,22 @@ export const AppShell: React.FC<AppShellProps> = ({
   const sidebarItems: {
     id: ScreenId;
     label: string;
-    icon: React.FC<{ className?: string }>;
+    icon: React.FC<{ className?: string; strokeWidth?: number }>;
     badge?: string;
   }[] = [
     { id: 'welcome', label: t.nav.home, icon: Home },
     { id: 'schemes', label: t.nav.discoverSchemes, icon: Compass },
-    { id: 'eligibility', label: t.nav.checkEligibility, icon: ClipboardList },
+    { id: 'eligibility', label: t.nav.checkEligibility, icon: ClipboardCheck },
     {
       id: 'applications',
       label: t.nav.myApplications,
-      icon: Sparkles,
+      icon: FolderCheck,
       badge: applicationsCount > 0 ? String(applicationsCount) : undefined,
     },
     {
       id: 'documents',
       label: t.nav.myDocuments,
-      icon: FileCheck2,
+      icon: FileText,
       badge:
         requiredDocsCount > 0 ? `${docsReadyCount}/${requiredDocsCount}` : undefined,
     },
@@ -137,7 +137,11 @@ export const AppShell: React.FC<AppShellProps> = ({
 
   const handleSaveProfile = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!draftProfile.name.trim() || !draftProfile.state.trim() || !draftProfile.district.trim()) {
+    if (
+      !draftProfile.name.trim() ||
+      !draftProfile.state.trim() ||
+      !draftProfile.district.trim()
+    ) {
       setProfileError(true);
       return;
     }
@@ -146,52 +150,53 @@ export const AppShell: React.FC<AppShellProps> = ({
       ...draftProfile,
       name: draftProfile.name.trim(),
       district: draftProfile.district.trim(),
-      villageOrArea: draftProfile.villageOrArea.trim() || draftProfile.district.trim(),
+      villageOrArea:
+        draftProfile.villageOrArea.trim() || draftProfile.district.trim(),
       phone: draftProfile.phone.trim() || '98XXX-XX000',
     });
     setEditingProfile(false);
   };
 
+  const a11yActive =
+    accessibility.highContrast ||
+    accessibility.simpleMode ||
+    accessibility.textSize !== 'normal';
+
   return (
     <div className="min-h-screen flex flex-col bg-[#F5F7F2] text-[#26343B] overflow-x-clip">
       {/* Top Bar */}
       <header className="sticky top-0 z-40 h-16 bg-white border-b border-[#E6EBE5]">
-        <div className="max-w-[1440px] mx-auto h-full px-3 sm:px-5 lg:px-6 flex items-center justify-between gap-2 sm:gap-4">
+        <div className="max-w-[1440px] mx-auto h-full px-3 sm:px-6 flex items-center justify-between gap-2 sm:gap-4">
           {/* Left: Mobile Drawer Trigger + Brand */}
           <div className="flex items-center gap-1.5 sm:gap-2.5 min-w-0">
             <button
               type="button"
               onClick={() => setMobileMenuOpen(true)}
               aria-label={t.nav.menu}
-              className="lg:hidden w-10 h-10 sm:w-11 sm:h-11 rounded-lg border border-[#E6EBE5] bg-white hover:bg-[#F5F7F2] flex items-center justify-center text-[#26343B] cursor-pointer shrink-0"
+              className="lg:hidden w-10 h-10 rounded-lg border border-[#E6EBE5] bg-white hover:bg-[#F5F7F2] flex items-center justify-center text-[#26343B] transition-colors cursor-pointer shrink-0"
             >
-              <Menu className="w-5 h-5" aria-hidden="true" />
+              <Menu className="w-5 h-5" strokeWidth={1.5} aria-hidden="true" />
             </button>
 
             <button
               type="button"
               onClick={() => onNavigate('welcome')}
-              className="flex items-center gap-1.5 sm:gap-2.5 text-left rounded-lg py-1 pr-1 sm:pr-2 cursor-pointer min-w-0"
+              className="flex items-center gap-2 sm:gap-2.5 text-left rounded-lg py-1 cursor-pointer shrink-0"
             >
               <BrandEmblem className="w-7 h-7 sm:w-8 sm:h-8 shrink-0" />
-              <div className="leading-tight min-w-0">
-                <span className="text-sm sm:text-lg font-extrabold tracking-tight text-[#173B35] block truncate">
-                  JanSahayak
-                </span>
-                <span className="hidden sm:block text-[11px] font-medium text-[#68777B]">
-                  {t.meta.simulatedDemoTag}
-                </span>
-              </div>
+              <span className="text-[15px] sm:text-[18px] font-semibold tracking-[-0.01em] text-[#173B35] whitespace-nowrap">
+                JanSahayak
+              </span>
             </button>
           </div>
 
-          {/* Right Utility Controls: Language, Accessibility, Help, Profile */}
-          <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+          {/* Right Utility Controls */}
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
             {/* Language Switcher */}
             <div
               role="group"
               aria-label={t.nav.languageLabel}
-              className="flex items-center gap-0.5 p-0.5 sm:p-1 bg-[#F5F7F2] rounded-lg border border-[#E6EBE5]"
+              className="flex items-center gap-0.5 sm:gap-1 p-1 bg-[#F5F7F2] rounded-lg border border-[#E6EBE5]"
             >
               {LANGUAGES.map((lang) => {
                 const active = language === lang.code;
@@ -202,10 +207,10 @@ export const AppShell: React.FC<AppShellProps> = ({
                     onClick={() => onSelectLanguage(lang.code)}
                     aria-pressed={active}
                     aria-label={lang.label}
-                    className={`min-h-[32px] sm:min-h-[34px] px-1.5 sm:px-2.5 py-1 rounded-md text-[11px] sm:text-xs font-semibold transition-colors whitespace-nowrap cursor-pointer ${
+                    className={`h-7 px-1.5 sm:px-2.5 rounded-md text-xs font-medium transition-colors whitespace-nowrap cursor-pointer ${
                       active
                         ? 'bg-[#173B35] text-white'
-                        : 'text-[#26343B] hover:bg-white'
+                        : 'text-[#68777B] hover:text-[#26343B] hover:bg-white'
                     }`}
                   >
                     {lang.code === 'en' ? (
@@ -231,22 +236,26 @@ export const AppShell: React.FC<AppShellProps> = ({
                 }}
                 aria-expanded={a11yOpen}
                 aria-label={t.nav.accessibilityLabel}
-                className={`min-w-[40px] min-h-[40px] px-2 sm:px-3 py-1.5 rounded-lg border text-xs font-semibold inline-flex items-center justify-center gap-1.5 cursor-pointer transition-colors ${
-                  accessibility.highContrast ||
-                  accessibility.simpleMode ||
-                  accessibility.textSize !== 'normal'
+                className={`h-10 sm:h-9 px-2.5 sm:px-3 rounded-lg border text-xs font-medium inline-flex items-center justify-center gap-2 cursor-pointer transition-colors ${
+                  a11yActive
                     ? 'bg-[#173B35] border-[#173B35] text-white'
                     : 'bg-white border-[#E6EBE5] text-[#26343B] hover:bg-[#F5F7F2]'
                 }`}
               >
-                <SlidersHorizontal className="w-4 h-4 shrink-0" aria-hidden="true" />
+                <SlidersHorizontal
+                  className={`w-4 h-4 shrink-0 ${
+                    a11yActive ? 'text-white' : 'text-[#68777B]'
+                  }`}
+                  strokeWidth={1.5}
+                  aria-hidden="true"
+                />
                 <span className="hidden md:inline">{t.nav.accessibilityLabel}</span>
               </button>
 
               {a11yOpen && (
-                <div className="fixed inset-x-3 top-18 sm:absolute sm:inset-x-auto sm:right-0 sm:top-auto sm:mt-2 sm:w-80 bg-white rounded-xl border border-[#E6EBE5] shadow-lg p-4 space-y-4 z-50 max-h-[80vh] overflow-y-auto">
-                  <div className="flex items-center justify-between border-b border-[#E6EBE5] pb-2.5">
-                    <p className="text-sm font-bold text-[#26343B]">
+                <div className="fixed inset-x-4 top-20 sm:absolute sm:inset-x-auto sm:right-0 sm:top-full sm:mt-2 sm:w-80 bg-white rounded-xl border border-[#E6EBE5] shadow-[0_8px_24px_rgba(23,59,53,0.08)] p-4 space-y-4 z-50 max-h-[80vh] overflow-y-auto">
+                  <div className="flex items-center justify-between border-b border-[#E6EBE5] pb-3">
+                    <p className="text-sm font-semibold text-[#26343B]">
                       {t.accessibility.title}
                     </p>
                     <button
@@ -255,16 +264,16 @@ export const AppShell: React.FC<AppShellProps> = ({
                       aria-label={t.common.close}
                       className="w-8 h-8 rounded-lg hover:bg-[#F5F7F2] flex items-center justify-center text-[#68777B] cursor-pointer"
                     >
-                      <X className="w-4 h-4" aria-hidden="true" />
+                      <X className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
                     </button>
                   </div>
 
                   {/* Text Size */}
-                  <div className="space-y-1.5">
-                    <p className="text-xs font-semibold text-[#68777B]">
+                  <div className="space-y-2">
+                    <p className="text-xs font-medium text-[#68777B]">
                       {t.accessibility.textSize}
                     </p>
-                    <div className="grid grid-cols-3 gap-1.5">
+                    <div className="grid grid-cols-3 gap-2">
                       {(
                         [
                           { id: 'normal', label: t.accessibility.normal },
@@ -281,10 +290,10 @@ export const AppShell: React.FC<AppShellProps> = ({
                               onUpdateAccessibility({ textSize: opt.id })
                             }
                             aria-pressed={active}
-                            className={`min-h-[38px] px-2 py-1.5 rounded-lg border text-xs font-semibold cursor-pointer ${
+                            className={`h-9 px-2 rounded-lg border text-xs font-medium transition-colors cursor-pointer ${
                               active
                                 ? 'bg-[#173B35] border-[#173B35] text-white'
-                                : 'bg-[#F5F7F2] border-[#E6EBE5] text-[#26343B]'
+                                : 'bg-[#F5F7F2] border-[#E6EBE5] text-[#26343B] hover:border-[#21865D]'
                             }`}
                           >
                             {opt.label}
@@ -303,18 +312,18 @@ export const AppShell: React.FC<AppShellProps> = ({
                       })
                     }
                     aria-pressed={accessibility.simpleMode}
-                    className="w-full p-3 rounded-lg border border-[#E6EBE5] bg-[#F5F7F2] hover:border-[#21865D] flex items-start justify-between gap-3 text-left cursor-pointer"
+                    className="w-full p-3 rounded-lg border border-[#E6EBE5] bg-[#F5F7F2] hover:border-[#21865D] flex items-start justify-between gap-3 text-left transition-colors cursor-pointer"
                   >
                     <div>
-                      <p className="text-xs font-bold text-[#26343B]">
+                      <p className="text-xs font-semibold text-[#26343B]">
                         {t.accessibility.simpleMode}
                       </p>
-                      <p className="text-[11px] text-[#68777B] mt-0.5">
+                      <p className="text-xs text-[#68777B] mt-0.5">
                         {t.accessibility.simpleModeDesc}
                       </p>
                     </div>
                     <span
-                      className={`px-2 py-0.5 rounded text-[11px] font-bold shrink-0 ${
+                      className={`px-2 py-0.5 rounded text-xs font-medium shrink-0 ${
                         accessibility.simpleMode
                           ? 'bg-[#21865D] text-white'
                           : 'bg-white border border-[#E6EBE5] text-[#68777B]'
@@ -335,18 +344,18 @@ export const AppShell: React.FC<AppShellProps> = ({
                       })
                     }
                     aria-pressed={accessibility.highContrast}
-                    className="w-full p-3 rounded-lg border border-[#E6EBE5] bg-[#F5F7F2] hover:border-[#173B35] flex items-start justify-between gap-3 text-left cursor-pointer"
+                    className="w-full p-3 rounded-lg border border-[#E6EBE5] bg-[#F5F7F2] hover:border-[#173B35] flex items-start justify-between gap-3 text-left transition-colors cursor-pointer"
                   >
                     <div>
-                      <p className="text-xs font-bold text-[#26343B]">
+                      <p className="text-xs font-semibold text-[#26343B]">
                         {t.accessibility.highContrast}
                       </p>
-                      <p className="text-[11px] text-[#68777B] mt-0.5">
+                      <p className="text-xs text-[#68777B] mt-0.5">
                         {t.accessibility.highContrastDesc}
                       </p>
                     </div>
                     <span
-                      className={`px-2 py-0.5 rounded text-[11px] font-bold shrink-0 ${
+                      className={`px-2 py-0.5 rounded text-xs font-medium shrink-0 ${
                         accessibility.highContrast
                           ? 'bg-[#173B35] text-white'
                           : 'bg-white border border-[#E6EBE5] text-[#68777B]'
@@ -365,9 +374,9 @@ export const AppShell: React.FC<AppShellProps> = ({
                       setA11yOpen(false);
                       onRequestResetDemo();
                     }}
-                    className="w-full min-h-[38px] px-3 py-2 rounded-lg border border-[#E6EBE5] hover:bg-red-50 hover:border-red-200 text-xs font-semibold text-red-700 inline-flex items-center justify-center gap-1.5 cursor-pointer"
+                    className="w-full h-9 px-3 rounded-lg border border-[#E6EBE5] hover:bg-red-50 hover:border-red-200 text-xs font-medium text-red-700 inline-flex items-center justify-center gap-2 transition-colors cursor-pointer"
                   >
-                    <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
+                    <RotateCcw className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
                     <span>{t.accessibility.resetDemo}</span>
                   </button>
                 </div>
@@ -379,13 +388,17 @@ export const AppShell: React.FC<AppShellProps> = ({
               type="button"
               onClick={() => onNavigate('help')}
               aria-label={t.nav.helpLabel}
-              className={`hidden sm:inline-flex min-h-[40px] px-3 py-1.5 rounded-lg border text-xs font-semibold items-center gap-1.5 cursor-pointer transition-colors ${
+              className={`hidden sm:inline-flex h-9 px-3 rounded-lg border text-xs font-medium items-center gap-2 cursor-pointer transition-colors ${
                 activeScreen === 'help'
-                  ? 'bg-[#21865D] border-[#21865D] text-white'
+                  ? 'bg-[#EEF2EC] border-[#173B35]/20 text-[#173B35]'
                   : 'bg-white border-[#E6EBE5] text-[#26343B] hover:bg-[#F5F7F2]'
               }`}
             >
-              <HelpCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
+              <HelpCircle
+                className="w-4 h-4 shrink-0 text-[#68777B]"
+                strokeWidth={1.5}
+                aria-hidden="true"
+              />
               <span>{t.nav.helpLabel}</span>
             </button>
 
@@ -399,28 +412,29 @@ export const AppShell: React.FC<AppShellProps> = ({
                 }}
                 aria-expanded={profileOpen}
                 aria-label={t.nav.profileLabel}
-                className="hidden sm:inline-flex min-h-[40px] pl-2 pr-2.5 py-1 rounded-lg border border-[#E6EBE5] bg-white hover:bg-[#F5F7F2] items-center gap-2 cursor-pointer"
+                className="hidden sm:inline-flex h-9 pl-2 pr-2.5 rounded-lg border border-[#E6EBE5] bg-white hover:bg-[#F5F7F2] items-center gap-2 transition-colors cursor-pointer"
               >
-                <span className="w-6 h-6 rounded-md bg-[#173B35] text-white text-xs font-bold flex items-center justify-center shrink-0">
+                <span className="w-6 h-6 rounded-md bg-[#173B35] text-white text-xs font-medium flex items-center justify-center shrink-0">
                   {citizen.name.charAt(0).toUpperCase()}
                 </span>
-                <span className="hidden md:inline text-xs font-semibold text-[#26343B] max-w-[100px] truncate">
+                <span className="hidden md:inline text-xs font-medium text-[#26343B] max-w-[100px] truncate">
                   {citizen.name}
                 </span>
                 <ChevronDown
-                  className="hidden sm:block w-3.5 h-3.5 text-[#68777B]"
+                  className="hidden sm:block w-4 h-4 text-[#68777B]"
+                  strokeWidth={1.5}
                   aria-hidden="true"
                 />
               </button>
 
               {profileOpen && (
-                <div className="fixed inset-x-3 top-18 sm:absolute sm:inset-x-auto sm:right-0 sm:top-auto sm:mt-2 sm:w-96 bg-white rounded-xl border border-[#E6EBE5] shadow-lg p-4 space-y-4 z-50 max-h-[80vh] overflow-y-auto">
-                  <div className="flex items-start justify-between gap-2 border-b border-[#E6EBE5] pb-2.5">
+                <div className="fixed inset-x-4 top-20 sm:absolute sm:inset-x-auto sm:right-0 sm:top-full sm:mt-2 sm:w-96 bg-white rounded-xl border border-[#E6EBE5] shadow-[0_8px_24px_rgba(23,59,53,0.08)] p-4 space-y-4 z-50 max-h-[80vh] overflow-y-auto">
+                  <div className="flex items-start justify-between gap-2 border-b border-[#E6EBE5] pb-3">
                     <div>
-                      <p className="text-sm font-bold text-[#26343B]">
+                      <p className="text-sm font-semibold text-[#26343B]">
                         {t.profileMenu.title}
                       </p>
-                      <p className="text-[11px] text-[#68777B]">
+                      <p className="text-xs text-[#68777B]">
                         {t.profileMenu.subtitle}
                       </p>
                     </div>
@@ -430,16 +444,16 @@ export const AppShell: React.FC<AppShellProps> = ({
                       aria-label={t.common.close}
                       className="w-8 h-8 rounded-lg hover:bg-[#F5F7F2] flex items-center justify-center text-[#68777B] cursor-pointer"
                     >
-                      <X className="w-4 h-4" aria-hidden="true" />
+                      <X className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
                     </button>
                   </div>
 
                   {/* Quick Demo Persona Switcher */}
                   <div className="space-y-2">
-                    <p className="text-[11px] font-bold uppercase tracking-wide text-[#68777B]">
+                    <p className="text-xs font-medium text-[#68777B]">
                       {t.profileMenu.switchPersona}
                     </p>
-                    <div className="space-y-1.5">
+                    <div className="space-y-2">
                       {DEMO_PERSONAS.map((persona) => {
                         const active = citizen.id === persona.id;
                         return (
@@ -458,11 +472,11 @@ export const AppShell: React.FC<AppShellProps> = ({
                             }`}
                           >
                             <div className="min-w-0">
-                              <p className="text-xs font-bold truncate">
+                              <p className="text-xs font-semibold truncate">
                                 {persona.citizen.name} · {persona.badge[language]}
                               </p>
                               <p
-                                className={`text-[11px] truncate ${
+                                className={`text-xs truncate ${
                                   active ? 'text-white/80' : 'text-[#68777B]'
                                 }`}
                               >
@@ -470,7 +484,11 @@ export const AppShell: React.FC<AppShellProps> = ({
                               </p>
                             </div>
                             {active && (
-                              <Check className="w-4 h-4 text-[#F2B544] shrink-0" />
+                              <Check
+                                className="w-4 h-4 text-[#F2B544] shrink-0"
+                                strokeWidth={1.5}
+                                aria-hidden="true"
+                              />
                             )}
                           </button>
                         );
@@ -482,7 +500,7 @@ export const AppShell: React.FC<AppShellProps> = ({
                   {!editingProfile ? (
                     <div className="rounded-lg bg-[#F5F7F2] border border-[#E6EBE5] p-3.5 space-y-2 text-xs">
                       <div className="flex items-center justify-between">
-                        <span className="font-bold text-[#26343B]">
+                        <span className="font-semibold text-[#26343B]">
                           {t.profileMenu.currentProfile}
                         </span>
                         <button
@@ -492,12 +510,12 @@ export const AppShell: React.FC<AppShellProps> = ({
                             setProfileError(false);
                             setEditingProfile(true);
                           }}
-                          className="text-xs font-bold text-[#21865D] hover:underline cursor-pointer"
+                          className="text-xs font-medium text-[#21865D] hover:underline cursor-pointer"
                         >
                           {t.profileMenu.editProfile}
                         </button>
                       </div>
-                      <p className="text-[#26343B] font-semibold">
+                      <p className="text-[#26343B] font-medium">
                         {citizen.name} · {citizen.villageOrArea}
                       </p>
                       <p className="text-[#68777B]">
@@ -507,10 +525,10 @@ export const AppShell: React.FC<AppShellProps> = ({
                   ) : (
                     <form
                       onSubmit={handleSaveProfile}
-                      className="rounded-lg bg-[#F5F7F2] border border-[#E6EBE5] p-3.5 space-y-2.5"
+                      className="rounded-lg bg-[#F5F7F2] border border-[#E6EBE5] p-3.5 space-y-3"
                     >
                       <label className="block space-y-1">
-                        <span className="text-[11px] font-semibold text-[#26343B]">
+                        <span className="text-xs font-medium text-[#26343B]">
                           {t.profileMenu.name}
                         </span>
                         <input
@@ -519,13 +537,13 @@ export const AppShell: React.FC<AppShellProps> = ({
                           onChange={(e) =>
                             setDraftProfile({ ...draftProfile, name: e.target.value })
                           }
-                          className="w-full min-h-[38px] px-2.5 py-1.5 rounded-lg border border-[#E6EBE5] bg-white text-xs"
+                          className="w-full h-9 px-3 py-1.5 rounded-lg border border-[#E6EBE5] bg-white text-xs"
                         />
                       </label>
 
                       <div className="grid grid-cols-2 gap-2">
                         <label className="block space-y-1">
-                          <span className="text-[11px] font-semibold text-[#26343B]">
+                          <span className="text-xs font-medium text-[#26343B]">
                             {t.profileMenu.state}
                           </span>
                           <select
@@ -536,7 +554,7 @@ export const AppShell: React.FC<AppShellProps> = ({
                                 state: e.target.value,
                               })
                             }
-                            className="w-full min-h-[38px] px-2 py-1.5 rounded-lg border border-[#E6EBE5] bg-white text-xs"
+                            className="w-full h-9 px-2 py-1.5 rounded-lg border border-[#E6EBE5] bg-white text-xs"
                           >
                             {INDIAN_STATES.map((st) => (
                               <option key={st} value={st}>
@@ -546,7 +564,7 @@ export const AppShell: React.FC<AppShellProps> = ({
                           </select>
                         </label>
                         <label className="block space-y-1">
-                          <span className="text-[11px] font-semibold text-[#26343B]">
+                          <span className="text-xs font-medium text-[#26343B]">
                             {t.profileMenu.district}
                           </span>
                           <input
@@ -558,14 +576,14 @@ export const AppShell: React.FC<AppShellProps> = ({
                                 district: e.target.value,
                               })
                             }
-                            className="w-full min-h-[38px] px-2.5 py-1.5 rounded-lg border border-[#E6EBE5] bg-white text-xs"
+                            className="w-full h-9 px-2.5 py-1.5 rounded-lg border border-[#E6EBE5] bg-white text-xs"
                           />
                         </label>
                       </div>
 
                       <div className="grid grid-cols-2 gap-2">
                         <label className="block space-y-1">
-                          <span className="text-[11px] font-semibold text-[#26343B]">
+                          <span className="text-xs font-medium text-[#26343B]">
                             {t.profileMenu.village}
                           </span>
                           <input
@@ -577,11 +595,11 @@ export const AppShell: React.FC<AppShellProps> = ({
                                 villageOrArea: e.target.value,
                               })
                             }
-                            className="w-full min-h-[38px] px-2.5 py-1.5 rounded-lg border border-[#E6EBE5] bg-white text-xs"
+                            className="w-full h-9 px-2.5 py-1.5 rounded-lg border border-[#E6EBE5] bg-white text-xs"
                           />
                         </label>
                         <label className="block space-y-1">
-                          <span className="text-[11px] font-semibold text-[#26343B]">
+                          <span className="text-xs font-medium text-[#26343B]">
                             {t.profileMenu.phone}
                           </span>
                           <input
@@ -593,13 +611,13 @@ export const AppShell: React.FC<AppShellProps> = ({
                                 phone: e.target.value,
                               })
                             }
-                            className="w-full min-h-[38px] px-2.5 py-1.5 rounded-lg border border-[#E6EBE5] bg-white text-xs font-mono-tabular"
+                            className="w-full h-9 px-2.5 py-1.5 rounded-lg border border-[#E6EBE5] bg-white text-xs font-mono-tabular"
                           />
                         </label>
                       </div>
 
                       {profileError && (
-                        <p className="text-[11px] font-semibold text-red-700">
+                        <p className="text-xs font-medium text-red-700">
                           {t.profileMenu.validationError}
                         </p>
                       )}
@@ -607,14 +625,14 @@ export const AppShell: React.FC<AppShellProps> = ({
                       <div className="flex items-center gap-2 pt-1">
                         <button
                           type="submit"
-                          className="flex-1 min-h-[38px] rounded-lg bg-[#173B35] text-white text-xs font-semibold cursor-pointer"
+                          className="flex-1 h-9 rounded-lg bg-[#173B35] text-white text-xs font-medium cursor-pointer"
                         >
                           {t.profileMenu.saveProfile}
                         </button>
                         <button
                           type="button"
                           onClick={() => setEditingProfile(false)}
-                          className="min-h-[38px] px-3 rounded-lg border border-[#E6EBE5] bg-white text-xs font-semibold text-[#68777B] cursor-pointer"
+                          className="h-9 px-3 rounded-lg border border-[#E6EBE5] bg-white text-xs font-medium text-[#68777B] cursor-pointer"
                         >
                           {t.profileMenu.cancel}
                         </button>
@@ -628,103 +646,114 @@ export const AppShell: React.FC<AppShellProps> = ({
         </div>
       </header>
 
-      {/* Main App Grid: Desktop Sidebar + Main Content */}
+      {/* Main App Grid */}
       <div className="flex-1 max-w-[1440px] w-full mx-auto flex">
         {/* Desktop Sidebar */}
         <aside
           aria-label={t.nav.sidebarAria}
           className="hidden lg:flex flex-col justify-between w-64 shrink-0 bg-white border-r border-[#E6EBE5] sticky top-16 h-[calc(100vh-4rem)] p-4"
         >
-          <div className="space-y-1.5">
-            {sidebarItems.map((item) => {
-              const Icon = item.icon;
-              const active = isNavItemActive(item.id);
-              return (
-                <button
-                  key={item.id}
-                  type="button"
-                  onClick={() => onNavigate(item.id)}
-                  aria-current={active ? 'page' : undefined}
-                  className={`w-full min-h-[44px] px-3.5 py-2.5 rounded-xl flex items-center justify-between gap-2.5 text-sm font-semibold transition-colors cursor-pointer ${
-                    active
-                      ? 'bg-[#173B35] text-white'
-                      : 'text-[#26343B] hover:bg-[#F5F7F2]'
-                  }`}
-                >
-                  <span className="flex items-center gap-3 min-w-0">
-                    <Icon
-                      className={`w-4 h-4 shrink-0 ${
-                        active ? 'text-[#F2B544]' : 'text-[#21865D]'
-                      }`}
-                      aria-hidden="true"
-                    />
-                    <span className="truncate">{item.label}</span>
-                  </span>
-                  {item.badge && (
-                    <span
-                      className={`px-2 py-0.5 rounded-md text-[11px] font-bold tabular-nums shrink-0 ${
-                        active
-                          ? 'bg-white/15 text-white'
-                          : 'bg-[#F5F7F2] border border-[#E6EBE5] text-[#173B35]'
-                      }`}
-                    >
-                      {item.badge}
+          <div>
+            <nav className="space-y-1">
+              {sidebarItems.map((item) => {
+                const Icon = item.icon;
+                const active = isNavItemActive(item.id);
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    onClick={() => onNavigate(item.id)}
+                    aria-current={active ? 'page' : undefined}
+                    className={`w-full h-9 px-3 rounded-lg flex items-center justify-between gap-2 text-sm transition-colors cursor-pointer ${
+                      active
+                        ? 'bg-[#EEF2EC] text-[#173B35] font-semibold border border-[#173B35]/12'
+                        : 'text-[#68777B] font-medium hover:bg-[#F5F7F2] hover:text-[#26343B] border border-transparent'
+                    }`}
+                  >
+                    <span className="flex items-center gap-2.5 min-w-0">
+                      <Icon
+                        className={`w-4 h-4 shrink-0 ${
+                          active ? 'text-[#173B35]' : 'text-[#68777B]'
+                        }`}
+                        strokeWidth={1.5}
+                        aria-hidden="true"
+                      />
+                      <span className="truncate">{item.label}</span>
                     </span>
-                  )}
-                </button>
-              );
-            })}
+                    {item.badge && (
+                      <span
+                        className={`text-xs font-mono-tabular shrink-0 ${
+                          active ? 'text-[#173B35]' : 'text-[#68777B]'
+                        }`}
+                      >
+                        {item.badge}
+                      </span>
+                    )}
+                  </button>
+                );
+              })}
+            </nav>
 
-            <div className="pt-3 mt-3 border-t border-[#E6EBE5]">
+            <div className="mt-6 pt-4 border-t border-[#E6EBE5]">
               <button
                 type="button"
                 onClick={() => onNavigate('case-study')}
                 aria-current={activeScreen === 'case-study' ? 'page' : undefined}
-                className={`w-full min-h-[42px] px-3.5 py-2 rounded-xl flex items-center gap-3 text-xs font-semibold transition-colors cursor-pointer ${
+                className={`w-full h-9 px-3 rounded-lg flex items-center gap-2.5 text-sm transition-colors cursor-pointer ${
                   activeScreen === 'case-study'
-                    ? 'bg-[#21865D] text-white'
-                    : 'text-[#68777B] hover:bg-[#F5F7F2] hover:text-[#26343B]'
+                    ? 'bg-[#EEF2EC] text-[#173B35] font-semibold border border-[#173B35]/12'
+                    : 'text-[#68777B] font-medium hover:bg-[#F5F7F2] hover:text-[#26343B] border border-transparent'
                 }`}
               >
-                <BookOpen className="w-4 h-4 shrink-0" aria-hidden="true" />
+                <BookOpen
+                  className={`w-4 h-4 shrink-0 ${
+                    activeScreen === 'case-study' ? 'text-[#173B35]' : 'text-[#68777B]'
+                  }`}
+                  strokeWidth={1.5}
+                  aria-hidden="true"
+                />
                 <span>{t.nav.caseStudy}</span>
               </button>
             </div>
           </div>
 
-          {/* Independent Prototype Notice */}
-          <div className="rounded-xl bg-[#F5F7F2] border border-[#E6EBE5] p-3.5 space-y-1.5">
-            <div className="flex items-center gap-1.5 text-xs font-bold text-[#173B35]">
-              <ShieldCheck className="w-4 h-4 text-[#21865D] shrink-0" aria-hidden="true" />
+          {/* Quiet Prototype Tag */}
+          <div className="pt-4 border-t border-[#E6EBE5] space-y-1 px-1">
+            <div className="flex items-center gap-2 text-xs font-medium text-[#173B35]">
+              <ShieldCheck
+                className="w-4 h-4 text-[#68777B] shrink-0"
+                strokeWidth={1.5}
+                aria-hidden="true"
+              />
               <span>{t.meta.simulatedDemoTag}</span>
             </div>
-            <p className="text-[11px] text-[#68777B] leading-relaxed">
-              {t.meta.independentNotice}
+            <p className="text-xs text-[#68777B] leading-relaxed">
+              {t.meta.tagline}
             </p>
           </div>
         </aside>
 
         {/* Content Column */}
         <div className="flex-1 min-w-0 flex flex-col">
-          <main className="flex-1 px-4 sm:px-6 lg:px-10 py-6 md:py-8 pb-24 lg:pb-12 max-w-5xl w-full mx-auto">
+          <main className="flex-1 px-4 sm:px-6 lg:px-8 py-6 md:py-8 pb-24 lg:pb-12 max-w-[1120px] w-full mx-auto">
             {children}
           </main>
 
           <footer className="border-t border-[#E6EBE5] bg-white pb-20 lg:pb-0">
-            <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-10 py-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-xs text-[#68777B]">
-              <p className="font-medium">{t.meta.independentNotice}</p>
+            <div className="max-w-[1120px] mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-xs text-[#68777B]">
+              <p>{t.meta.independentNotice}</p>
               <div className="flex items-center gap-4 shrink-0">
                 <button
                   type="button"
                   onClick={() => onNavigate('case-study')}
-                  className="font-semibold text-[#173B35] hover:underline cursor-pointer"
+                  className="font-medium text-[#173B35] hover:underline cursor-pointer"
                 >
                   {t.nav.caseStudy}
                 </button>
                 <button
                   type="button"
                   onClick={() => onNavigate('help')}
-                  className="font-semibold text-[#21865D] hover:underline cursor-pointer"
+                  className="font-medium text-[#21865D] hover:underline cursor-pointer"
                 >
                   {t.nav.helpSupport}
                 </button>
@@ -743,14 +772,14 @@ export const AppShell: React.FC<AppShellProps> = ({
           onClick={(e) => {
             if (e.target === e.currentTarget) setMobileMenuOpen(false);
           }}
-          className="lg:hidden fixed inset-0 z-[60] bg-black/60 backdrop-blur-[1px] flex"
+          className="lg:hidden fixed inset-0 z-[60] bg-black/50 backdrop-blur-[1px] flex"
         >
           <div className="w-72 max-w-[85vw] bg-white h-full border-r border-[#E6EBE5] p-4 flex flex-col justify-between overflow-y-auto">
             <div className="space-y-4">
               <div className="flex items-center justify-between border-b border-[#E6EBE5] pb-3">
                 <div className="flex items-center gap-2.5">
                   <BrandEmblem className="w-7 h-7" />
-                  <span className="font-extrabold text-[#173B35]">JanSahayak</span>
+                  <span className="font-semibold text-[#173B35]">JanSahayak</span>
                 </div>
                 <button
                   type="button"
@@ -758,7 +787,7 @@ export const AppShell: React.FC<AppShellProps> = ({
                   aria-label={t.nav.closeMenu}
                   className="w-10 h-10 rounded-lg border border-[#E6EBE5] flex items-center justify-center text-[#26343B] cursor-pointer"
                 >
-                  <X className="w-5 h-5" aria-hidden="true" />
+                  <X className="w-5 h-5" strokeWidth={1.5} aria-hidden="true" />
                 </button>
               </div>
 
@@ -774,18 +803,18 @@ export const AppShell: React.FC<AppShellProps> = ({
                         setMobileMenuOpen(false);
                         onNavigate(item.id);
                       }}
-                      className={`w-full min-h-[44px] px-3.5 py-2.5 rounded-xl flex items-center justify-between gap-2 text-sm font-semibold cursor-pointer ${
+                      className={`w-full h-11 px-3 rounded-lg flex items-center justify-between gap-2 text-sm cursor-pointer transition-colors ${
                         active
-                          ? 'bg-[#173B35] text-white'
-                          : 'text-[#26343B] hover:bg-[#F5F7F2]'
+                          ? 'bg-[#EEF2EC] text-[#173B35] font-semibold'
+                          : 'text-[#68777B] font-medium hover:bg-[#F5F7F2] hover:text-[#26343B]'
                       }`}
                     >
-                      <span className="flex items-center gap-3">
-                        <Icon className="w-4 h-4 shrink-0" aria-hidden="true" />
+                      <span className="flex items-center gap-2.5">
+                        <Icon className="w-4 h-4 shrink-0" strokeWidth={1.5} aria-hidden="true" />
                         <span>{item.label}</span>
                       </span>
                       {item.badge && (
-                        <span className="px-2 py-0.5 rounded bg-black/10 text-[11px] font-bold tabular-nums">
+                        <span className="text-xs font-mono-tabular">
                           {item.badge}
                         </span>
                       )}
@@ -798,22 +827,22 @@ export const AppShell: React.FC<AppShellProps> = ({
                     setMobileMenuOpen(false);
                     onNavigate('case-study');
                   }}
-                  className="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl flex items-center gap-3 text-sm font-semibold text-[#21865D] hover:bg-[#F5F7F2] cursor-pointer"
+                  className="w-full h-11 px-3 rounded-lg flex items-center gap-2.5 text-sm font-medium text-[#68777B] hover:bg-[#F5F7F2] hover:text-[#173B35] cursor-pointer"
                 >
-                  <BookOpen className="w-4 h-4 shrink-0" aria-hidden="true" />
+                  <BookOpen className="w-4 h-4 shrink-0" strokeWidth={1.5} aria-hidden="true" />
                   <span>{t.nav.caseStudy}</span>
                 </button>
               </div>
             </div>
 
-            <div className="rounded-xl bg-[#F5F7F2] border border-[#E6EBE5] p-3 text-[11px] text-[#68777B]">
+            <div className="pt-3 border-t border-[#E6EBE5] text-xs text-[#68777B]">
               {t.meta.independentNotice}
             </div>
           </div>
         </div>
       )}
 
-      {/* Mobile Bottom 4-Tab Bar (Home, Schemes, Applications, Profile) */}
+      {/* Mobile Bottom 4-Tab Bar */}
       <nav
         aria-label={t.nav.mobileNavAria}
         className="lg:hidden fixed bottom-0 left-0 right-0 z-40 h-16 bg-white border-t border-[#E6EBE5]"
@@ -825,12 +854,12 @@ export const AppShell: React.FC<AppShellProps> = ({
             aria-current={activeScreen === 'welcome' ? 'page' : undefined}
             className={`flex flex-col items-center justify-center min-h-[44px] px-1 cursor-pointer ${
               activeScreen === 'welcome'
-                ? 'text-[#173B35] font-bold'
-                : 'text-[#68777B]'
+                ? 'text-[#173B35] font-semibold'
+                : 'text-[#68777B] font-medium'
             }`}
           >
-            <Home className="w-5 h-5" aria-hidden="true" />
-            <span className="text-[11px] mt-0.5">{t.nav.home}</span>
+            <Home className="w-5 h-5" strokeWidth={1.5} aria-hidden="true" />
+            <span className="text-xs mt-0.5">{t.nav.home}</span>
           </button>
 
           <button
@@ -843,12 +872,12 @@ export const AppShell: React.FC<AppShellProps> = ({
             }
             className={`flex flex-col items-center justify-center min-h-[44px] px-1 cursor-pointer ${
               activeScreen === 'schemes' || activeScreen === 'scheme-detail'
-                ? 'text-[#173B35] font-bold'
-                : 'text-[#68777B]'
+                ? 'text-[#173B35] font-semibold'
+                : 'text-[#68777B] font-medium'
             }`}
           >
-            <Compass className="w-5 h-5" aria-hidden="true" />
-            <span className="text-[11px] mt-0.5">{t.nav.schemesShort}</span>
+            <Compass className="w-5 h-5" strokeWidth={1.5} aria-hidden="true" />
+            <span className="text-xs mt-0.5">{t.nav.schemesShort}</span>
           </button>
 
           <button
@@ -857,21 +886,21 @@ export const AppShell: React.FC<AppShellProps> = ({
             aria-current={activeScreen === 'applications' ? 'page' : undefined}
             className={`flex flex-col items-center justify-center min-h-[44px] px-1 cursor-pointer ${
               activeScreen === 'applications'
-                ? 'text-[#173B35] font-bold'
-                : 'text-[#68777B]'
+                ? 'text-[#173B35] font-semibold'
+                : 'text-[#68777B] font-medium'
             }`}
           >
-            <Sparkles className="w-5 h-5" aria-hidden="true" />
-            <span className="text-[11px] mt-0.5">{t.nav.applicationsShort}</span>
+            <FolderCheck className="w-5 h-5" strokeWidth={1.5} aria-hidden="true" />
+            <span className="text-xs mt-0.5">{t.nav.applicationsShort}</span>
           </button>
 
           <button
             type="button"
             onClick={() => setProfileOpen((prev) => !prev)}
-            className="flex flex-col items-center justify-center min-h-[44px] px-1 text-[#68777B] hover:text-[#173B35] cursor-pointer"
+            className="flex flex-col items-center justify-center min-h-[44px] px-1 text-[#68777B] font-medium hover:text-[#173B35] cursor-pointer"
           >
-            <UserCheck className="w-5 h-5" aria-hidden="true" />
-            <span className="text-[11px] mt-0.5">{t.nav.profile}</span>
+            <UserCheck className="w-5 h-5" strokeWidth={1.5} aria-hidden="true" />
+            <span className="text-xs mt-0.5">{t.nav.profile}</span>
           </button>
         </div>
       </nav>

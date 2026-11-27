@@ -9,10 +9,12 @@
   --color-emerald-brand-hover: #1A6E4C;
   --color-canvas: #F5F7F2;
   --color-surface: #FFFFFF;
+  --color-surface-raised: #EEF2EC;
   --color-saffron: #F2B544;
   --color-ink: #26343B;
   --color-muted: #68777B;
   --color-border-soft: #E6EBE5;
+  --ease-civic: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 :root {
@@ -20,18 +22,22 @@
   --js-green: #21865D;
   --js-bg: #F5F7F2;
   --js-card: #FFFFFF;
+  --js-raised: #EEF2EC;
   --js-saffron: #F2B544;
   --js-text: #26343B;
   --js-text-secondary: #68777B;
   --js-border: #E6EBE5;
+  --js-hairline: rgba(23, 59, 53, 0.1);
 }
 
 html.high-contrast {
   --js-bg: #FFFFFF;
   --js-card: #FFFFFF;
+  --js-raised: #F5F7F2;
   --js-text: #0F171A;
   --js-text-secondary: #26343B;
   --js-border: #26343B;
+  --js-hairline: #26343B;
 }
 
 @layer base {
@@ -60,12 +66,17 @@ html.high-contrast {
     text-wrap: balance;
   }
 
+  button,
+  a {
+    transition-timing-function: var(--ease-civic);
+  }
+
   button:focus-visible,
   a:focus-visible,
   input:focus-visible,
   select:focus-visible,
   textarea:focus-visible {
-    outline: 2.5px solid #173B35;
+    outline: 2px solid #173B35;
     outline-offset: 2px;
   }
 }

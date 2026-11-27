@@ -7,7 +7,6 @@ import {
   ChevronUp,
   PhoneCall,
   Search,
-  Sparkles,
 } from 'lucide-react';
 import { Language } from '../../types/app';
 import { GLOSSARY_TERMS, SIMPLIFY_EXAMPLES } from '../../data/glossary';
@@ -57,7 +56,7 @@ export const HelpSupportScreen: React.FC<HelpSupportScreenProps> = ({
     <div className="space-y-8">
       {/* Header */}
       <div className="space-y-1.5">
-        <h1 className="text-2xl sm:text-3xl font-extrabold text-[#26343B]">
+        <h1 className="text-2xl sm:text-[32px] font-medium tracking-[-0.015em] leading-[1.18] text-[#26343B]">
           {t.help.heading}
         </h1>
         <p className="text-sm text-[#68777B] max-w-2xl">{t.help.subtitle}</p>
@@ -67,11 +66,11 @@ export const HelpSupportScreen: React.FC<HelpSupportScreenProps> = ({
       <section className="bg-white rounded-2xl border border-[#21865D]/40 p-5 sm:p-7 space-y-5">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div className="space-y-1">
-            <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#F5F7F2] border border-[#E6EBE5] text-xs font-bold text-[#173B35]">
-              <Sparkles className="w-3.5 h-3.5 text-[#21865D]" aria-hidden="true" />
+            <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#F5F7F2] border border-[#E6EBE5] text-xs font-medium text-[#173B35]">
+              <BookOpenCheck className="w-4 h-4 text-[#21865D]" strokeWidth={1.5} aria-hidden="true" />
               <span>JanSahayak Simplify</span>
             </div>
-            <h2 className="text-lg sm:text-xl font-bold text-[#26343B] pt-1">
+            <h2 className="text-lg sm:text-xl font-medium text-[#26343B] pt-1">
               {t.help.simplifyTitle}
             </h2>
             <p className="text-xs sm:text-sm text-[#68777B]">
@@ -87,7 +86,7 @@ export const HelpSupportScreen: React.FC<HelpSupportScreenProps> = ({
               className="rounded-xl border border-[#E6EBE5] bg-[#F5F7F2] p-4 grid grid-cols-1 md:grid-cols-12 gap-3 items-center"
             >
               <div className="md:col-span-5 rounded-lg bg-white border border-[#E6EBE5] p-3 space-y-1">
-                <p className="text-[10px] font-bold uppercase tracking-wide text-[#68777B]">
+                <p className="text-xs font-medium text-[#68777B]">
                   {t.help.beforeLabel}
                 </p>
                 <p className="text-xs sm:text-sm font-medium text-[#26343B]">
@@ -99,12 +98,12 @@ export const HelpSupportScreen: React.FC<HelpSupportScreenProps> = ({
                 className="hidden md:flex md:col-span-1 justify-center text-[#21865D]"
                 aria-hidden="true"
               >
-                <ArrowRight className="w-5 h-5" />
+                <ArrowRight className="w-5 h-5" strokeWidth={1.5} />
               </div>
 
               <div className="md:col-span-6 rounded-lg bg-emerald-50/70 border border-emerald-200 p-3 space-y-2">
                 <div className="flex items-center justify-between gap-2">
-                  <p className="text-[10px] font-bold uppercase tracking-wide text-[#173B35]">
+                  <p className="text-xs font-medium text-[#173B35]">
                     {t.help.afterLabel}
                   </p>
                   <ListenButton
@@ -144,7 +143,7 @@ export const HelpSupportScreen: React.FC<HelpSupportScreenProps> = ({
               onChange={(e) => setGlossaryQuery(e.target.value)}
               placeholder={t.help.glossarySearchPlaceholder}
               aria-label={t.help.glossarySearchPlaceholder}
-              className="w-full min-h-[42px] pl-9 pr-3 py-1.5 rounded-xl border border-[#E6EBE5] bg-[#F5F7F2] text-xs sm:text-sm text-[#26343B]"
+              className="w-full h-10 pl-9 pr-3 py-1.5 rounded-lg border border-[#E6EBE5] bg-[#F5F7F2] text-xs sm:text-sm text-[#26343B]"
             />
           </div>
         </div>
@@ -269,7 +268,7 @@ export const HelpSupportScreen: React.FC<HelpSupportScreenProps> = ({
               )}
               <button
                 type="submit"
-                className="w-full min-h-[46px] rounded-xl bg-[#173B35] hover:bg-[#112C27] text-white text-sm font-semibold cursor-pointer"
+                className="w-full h-12 rounded-lg bg-[#173B35] hover:bg-[#112C27] text-white text-sm font-medium cursor-pointer"
               >
                 {t.help.submitSupportBtn}
               </button>

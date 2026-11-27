@@ -7,10 +7,10 @@ import {
   Clock,
   Eye,
   FileImage,
+  FilePlus2,
   FileText,
   RefreshCw,
   ShieldAlert,
-  Sparkles,
   Trash2,
   UploadCloud,
   X,
@@ -192,7 +192,7 @@ export const DocumentsUploadScreen: React.FC<DocumentsUploadScreenProps> = ({
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div className="space-y-1.5">
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-[#26343B]">
+          <h1 className="text-2xl sm:text-[32px] font-medium tracking-[-0.015em] leading-[1.18] text-[#26343B]">
             {t.documents.heading}
           </h1>
           <p className="text-sm text-[#68777B] max-w-2xl">
@@ -255,17 +255,17 @@ export const DocumentsUploadScreen: React.FC<DocumentsUploadScreenProps> = ({
                   .replace('{total}', String(requiredDocs.length))}
               </p>
             </div>
-            <span className="text-2xl font-extrabold text-[#173B35] tabular-nums">
+            <span className="text-2xl font-semibold text-[#173B35] tabular-nums">
               {completionPct}%
             </span>
           </div>
 
-          <div className="h-2.5 rounded-full bg-[#F5F7F2] overflow-hidden border border-[#E6EBE5]">
+          <div className="h-2 rounded-full bg-[#F5F7F2] overflow-hidden border border-[#E6EBE5]">
             <div
-              className={`h-full transition-all duration-300 ${
+              className={`h-full w-full origin-left transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                 blurryCount > 0 ? 'bg-[#F2B544]' : 'bg-[#21865D]'
               }`}
-              style={{ width: `${completionPct}%` }}
+              style={{ transform: `scaleX(${completionPct / 100})` }}
             />
           </div>
 
@@ -343,9 +343,9 @@ export const DocumentsUploadScreen: React.FC<DocumentsUploadScreenProps> = ({
                 setErrors({});
                 onLoadAllSamples(requiredDocs);
               }}
-              className="w-full min-h-[44px] px-4 py-2 rounded-xl bg-[#F5F7F2] hover:bg-[#E6EBE5] border border-[#E6EBE5] text-xs font-bold text-[#173B35] inline-flex items-center justify-center gap-2 cursor-pointer"
+              className="w-full h-11 px-4 rounded-lg bg-[#F5F7F2] hover:bg-[#E6EBE5] border border-[#E6EBE5] text-xs font-medium text-[#173B35] inline-flex items-center justify-center gap-2 transition-colors cursor-pointer"
             >
-              <Sparkles className="w-4 h-4 text-[#21865D]" aria-hidden="true" />
+              <FilePlus2 className="w-4 h-4 text-[#68777B]" strokeWidth={1.5} aria-hidden="true" />
               <span>
                 {t.documents.loadAllSamplesBtn.replace(
                   '{count}',
@@ -425,8 +425,8 @@ export const DocumentsUploadScreen: React.FC<DocumentsUploadScreenProps> = ({
                     </div>
                     <div className="h-2 rounded-full bg-[#E6EBE5] overflow-hidden">
                       <div
-                        className="h-full bg-[#21865D] transition-all duration-150"
-                        style={{ width: `${progress}%` }}
+                        className="h-full w-full origin-left bg-[#21865D] transition-transform duration-150 ease-[cubic-bezier(0.22,1,0.36,1)]"
+                        style={{ transform: `scaleX(${progress / 100})` }}
                       />
                     </div>
                   </div>
@@ -483,25 +483,25 @@ export const DocumentsUploadScreen: React.FC<DocumentsUploadScreenProps> = ({
                         <button
                           type="button"
                           onClick={() => setPreviewDocId(id)}
-                          className="min-h-[38px] px-3 py-1.5 rounded-lg bg-white border border-[#E6EBE5] hover:bg-[#F5F7F2] text-xs font-semibold text-[#173B35] inline-flex items-center gap-1.5 cursor-pointer"
+                          className="h-9 px-3 rounded-lg bg-white border border-[#E6EBE5] hover:bg-[#F5F7F2] text-xs font-medium text-[#173B35] inline-flex items-center gap-1.5 cursor-pointer"
                         >
-                          <Eye className="w-3.5 h-3.5" aria-hidden="true" />
+                          <Eye className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
                           <span>{t.documents.previewBtn}</span>
                         </button>
                         <button
                           type="button"
                           onClick={() => fileInputRefs.current[id]?.click()}
-                          className="min-h-[38px] px-3 py-1.5 rounded-lg bg-white border border-[#E6EBE5] hover:bg-[#F5F7F2] text-xs font-semibold text-[#26343B] inline-flex items-center gap-1.5 cursor-pointer"
+                          className="h-9 px-3 rounded-lg bg-white border border-[#E6EBE5] hover:bg-[#F5F7F2] text-xs font-medium text-[#26343B] inline-flex items-center gap-1.5 cursor-pointer"
                         >
-                          <RefreshCw className="w-3.5 h-3.5" aria-hidden="true" />
+                          <RefreshCw className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
                           <span>{t.documents.replaceBtn}</span>
                         </button>
                         <button
                           type="button"
                           onClick={() => setConfirmRemoveId(id)}
-                          className="min-h-[38px] px-3 py-1.5 rounded-lg bg-white border border-red-200 hover:bg-red-50 text-xs font-semibold text-red-700 inline-flex items-center gap-1.5 cursor-pointer"
+                          className="h-9 px-3 rounded-lg bg-white border border-red-200 hover:bg-red-50 text-xs font-medium text-red-700 inline-flex items-center gap-1.5 cursor-pointer"
                         >
-                          <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />
+                          <Trash2 className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
                           <span>{t.documents.removeBtn}</span>
                         </button>
                       </div>
@@ -515,10 +515,11 @@ export const DocumentsUploadScreen: React.FC<DocumentsUploadScreenProps> = ({
                         <div className="flex items-start gap-2.5 text-xs text-amber-950">
                           <AlertTriangle
                             className="w-4 h-4 text-amber-700 shrink-0 mt-0.5"
+                            strokeWidth={1.5}
                             aria-hidden="true"
                           />
                           <div>
-                            <p className="font-bold">{t.documents.blurAlertTitle}</p>
+                            <p className="font-semibold">{t.documents.blurAlertTitle}</p>
                             <p className="mt-0.5 opacity-90">
                               {t.documents.blurAlertDesc}
                             </p>
@@ -527,7 +528,7 @@ export const DocumentsUploadScreen: React.FC<DocumentsUploadScreenProps> = ({
                         <button
                           type="button"
                           onClick={() => onToggleQualityWarning(id, false)}
-                          className="min-h-[38px] px-3.5 py-1.5 rounded-lg bg-[#173B35] text-white text-xs font-bold shrink-0 cursor-pointer"
+                          className="h-9 px-3.5 rounded-lg bg-[#173B35] text-white text-xs font-medium shrink-0 cursor-pointer"
                         >
                           {t.documents.fixBlurBtn}
                         </button>
@@ -583,14 +584,14 @@ export const DocumentsUploadScreen: React.FC<DocumentsUploadScreenProps> = ({
                       <button
                         type="button"
                         onClick={() => fileInputRefs.current[id]?.click()}
-                        className="min-h-[42px] px-4 py-2 rounded-lg bg-[#173B35] hover:bg-[#112C27] text-white text-xs sm:text-sm font-semibold cursor-pointer"
+                        className="h-10 px-4 rounded-lg bg-[#173B35] hover:bg-[#112C27] text-white text-xs sm:text-sm font-medium cursor-pointer"
                       >
                         {t.documents.uploadBtn}
                       </button>
                       <button
                         type="button"
                         onClick={() => handleUseSample(id)}
-                        className="min-h-[42px] px-4 py-2 rounded-lg bg-white border border-[#E6EBE5] hover:border-[#21865D] text-[#26343B] text-xs sm:text-sm font-semibold cursor-pointer"
+                        className="h-10 px-4 rounded-lg bg-white border border-[#E6EBE5] hover:border-[#21865D] text-[#26343B] text-xs sm:text-sm font-medium cursor-pointer"
                       >
                         {t.documents.sampleBtn}
                       </button>
@@ -658,16 +659,16 @@ export const DocumentsUploadScreen: React.FC<DocumentsUploadScreenProps> = ({
               <button
                 type="button"
                 onClick={handleDemoSubmit}
-                className="flex-1 min-h-[50px] px-6 py-3 rounded-xl bg-[#173B35] hover:bg-[#112C27] text-white font-semibold text-sm sm:text-base inline-flex items-center justify-center gap-2 cursor-pointer"
+                className="flex-1 h-12 px-6 rounded-lg bg-[#173B35] hover:bg-[#112C27] text-white font-medium text-sm sm:text-base inline-flex items-center justify-center gap-2 cursor-pointer"
               >
                 <span>{t.documents.submitDemoCta}</span>
-                <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                <ArrowRight className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
               </button>
 
               <button
                 type="button"
                 onClick={() => onSaveDraftAndViewApps(selectedScheme.id)}
-                className="min-h-[50px] px-5 py-3 rounded-xl border border-[#E6EBE5] bg-white hover:bg-[#F5F7F2] text-[#26343B] font-semibold text-sm cursor-pointer"
+                className="h-12 px-5 rounded-lg border border-[#E6EBE5] bg-white hover:bg-[#F5F7F2] text-[#26343B] font-medium text-sm cursor-pointer"
               >
                 {t.documents.saveToAppsCta}
               </button>

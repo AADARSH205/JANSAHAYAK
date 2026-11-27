@@ -7,7 +7,7 @@ export const mr: TranslationDictionary = {
       'JanSahayak हा एक स्वतंत्र हॅकॅथॉन प्रोटोटाइप आहे, हे अधिकृत सरकारी पोर्टल नाही.',
     simulatedDemoTag: 'सिम्युलेटेड डेमो',
     illustrativeTag: 'नमुना डेमो माहिती',
-    tagline: 'सरकारी योजना, आता तुमच्या भाषेत.',
+    tagline: 'सरकारी योजना, आता तुमच्या भाषेत',
   },
   nav: {
     home: 'मुख्यपृष्ठ',
@@ -128,29 +128,29 @@ export const mr: TranslationDictionary = {
     },
   },
   home: {
-    coreMessage: 'सरकारी योजना, आता तुमच्या भाषेत.',
-    bilingualRibbonHi: 'सरकारी योजनाएँ, अब आपकी भाषा में।',
-    bilingualRibbonMr: 'Government schemes, made simple for everyone.',
-    heroHeading: 'सरकारी योजनांचा लाभ मिळवणे सोपे असले पाहिजे.',
+    coreMessage: 'सरकारी योजना, आता तुमच्या भाषेत',
+    bilingualRibbonHi: 'सरकारी योजनाएँ, अब आपकी भाषा में',
+    bilingualRibbonMr: 'Government schemes, made simple for everyone',
+    heroHeading: 'सरकारी योजनांचा लाभ मिळवणे सोपे असावे',
     heroSupporting:
       'तुमच्या गरजेशी जुळणाऱ्या सरकारी योजना शोधा. पात्रता सोप्या भाषेत समजून घ्या, कागदपत्रे तयार ठेवा आणि अर्जाची स्थिती पहा — तेही तुमच्या भाषेत.',
     primaryCta: 'माझ्यासाठी योजना शोधा',
     secondaryCta: 'सर्व योजना पहा',
-    searchPlaceholder: 'योजनेचे नाव, लाभ किंवा श्रेणी शोधा (उदा. शिष्यवृत्ती, शेतकरी, आरोग्य)...',
+    searchPlaceholder: 'योजना किंवा लाभ शोधा',
     searchButton: 'शोधा',
     categoriesTitle: 'श्रेणीनुसार योजना पहा',
     categoriesSubtitle: 'आज तुम्हाला ज्या मदतीची गरज आहे ती निवडा',
     quickEligibilityTitle: 'कोणती योजना योग्य आहे हे समजत नाही का?',
     quickEligibilityDesc:
-      'तुमचे काम, राज्य आणि कौटुंबिक उत्पन्नाबद्दल 4 सोपे टप्पे पूर्ण करा आणि योग्य योजना पहा.',
+      'तुमचे काम, राज्य आणि कौटुंबिक उत्पन्नाबद्दल 4 सोपे टप्पे पूर्ण करा आणि योग्य योजना पहा',
     quickEligibilityBtn: '2-मिनिट पात्रता तपासणी सुरू करा',
     continueTitle: 'जिथे थांबला होता तिथून पुढे जा',
-    continueWizardDesc: 'तुम्ही पात्रता तपासणी सुरू केली होती (टप्पा {step} / 4).',
-    continueDocsDesc: 'कागदपत्रे तयारी ({count} / {total} पूर्ण).',
-    continueSchemeDesc: 'निवडलेली योजना अर्जासाठी तयार आहे.',
+    continueWizardDesc: 'पात्रता तपासणी सुरू आहे (टप्पा {step} / 4)',
+    continueDocsDesc: 'कागदपत्रे तयारी ({count} / {total} पूर्ण)',
+    continueSchemeDesc: 'निवडलेली योजना कागदपत्र तपासणीसाठी तयार',
     resumeBtn: 'प्रवास सुरू ठेवा',
-    statusSummaryTitle: 'अर्ज स्थिती सारांश',
-    statusSummaryEmpty: 'अद्याप कोणताही डेमो अर्ज सुरू केलेला नाही. सुरुवात करण्यासाठी योजना पहा.',
+    statusSummaryTitle: 'अलीकडील अर्ज',
+    statusSummaryEmpty: 'अद्याप कोणताही डेमो अर्ज नाही',
     viewApplicationsBtn: 'माझे अर्ज पहा',
     trustTitle: 'तुमची गोपनीयता व विश्वास आमच्यासाठी महत्त्वाचा आहे',
     trustPoints: [
@@ -160,9 +160,9 @@ export const mr: TranslationDictionary = {
     ],
   },
   wizard: {
-    title: 'तुमच्यासाठी योग्य योजना शोधूया.',
+    title: 'तुमच्यासाठी योग्य योजना शोधूया',
     subtitle:
-      'आम्ही एका वेळी फक्त 1-2 सोपे प्रश्न विचारतो आणि प्रत्येक माहिती का गरजेची आहे ते स्पष्ट करतो.',
+      'आम्ही एका वेळी फक्त 1-2 सोपे प्रश्न विचारतो आणि प्रत्येक माहिती का गरजेची आहे ते स्पष्ट करतो',
     stepOf: 'टप्पा {current} / {total}',
     progressLabel: 'पात्रता तपासणी प्रगती',
     whyWeAskLabel: 'हे का विचारले जाते',
@@ -271,7 +271,7 @@ export const mr: TranslationDictionary = {
     validationSelect: 'पुढे जाण्यापूर्वी कृपया एक पर्याय निवडा.',
   },
   results: {
-    personalizedHeading: 'तुमच्यासाठी उपयुक्त ठरू शकतील अशा योजना खालीलप्रमाणे आहेत.',
+    personalizedHeading: 'तुमच्यासाठी उपयुक्त ठरू शकतील अशा योजना',
     allHeading: 'सरकारी योजना शोधा',
     personalizedSubtitle:
       'तुमची उत्तरे आणि अधिकृत अटी किती जुळतात यानुसार क्रमवारी लावली आहे. अंतिम खात्री अधिकृत पोर्टलवर करा.',
@@ -282,7 +282,7 @@ export const mr: TranslationDictionary = {
       '4 सोप्या टप्प्यांत उत्तरे द्या आणि कोणत्या योजनांसाठी तुम्ही संभाव्य पात्र आहात ते पहा.',
     personalizeBannerBtn: 'माझी पात्रता तपासा',
     editAnswersBtn: 'पात्रता उत्तरे बदला',
-    searchPlaceholder: 'योजनेचे नाव, लाभ किंवा शब्द शोधा...',
+    searchPlaceholder: 'योजनेचे नाव किंवा विभाग शोधा',
     filterCategory: 'श्रेणी',
     filterLevel: 'स्तर',
     filterEligibility: 'पात्रता स्थिती',
@@ -320,7 +320,7 @@ export const mr: TranslationDictionary = {
     simplifyModeBadge: 'सोपे स्पष्टीकरण सक्रिय',
   },
   documents: {
-    heading: 'चला, तुमची कागदपत्रे तयार करूया.',
+    heading: 'तुमची कागदपत्रे तयार करूया',
     subtitle:
       'निवडलेल्या योजनेची कागदपत्र यादी पहा. सर्व तपासणी सुरक्षित डेमो म्हणून फक्त तुमच्या ब्राउझरमध्ये होते.',
     schemeSelectLabel: 'कोणत्या योजनेसाठी कागदपत्रे तयार करत आहात',
@@ -555,7 +555,7 @@ export const mr: TranslationDictionary = {
     beforeLabel: 'अवघड सरकारी भाषा',
     afterLabel: 'सोप्या भाषेत अर्थ',
     glossaryTitle: 'नेहमीच्या सरकारी शब्दांचा शब्दकोश',
-    glossarySearchPlaceholder: 'शब्द शोधा (उदा. DBT, 7/12, E-KYC, SECC)...',
+    glossarySearchPlaceholder: 'शब्द शोधा (उदा. DBT, 7/12, e-KYC)',
     glossaryEmpty: 'या शोधाशी जुळणारा शब्द सापडला नाही.',
     faqsTitle: 'नेहमी विचारले जाणारे प्रश्न',
     faqs: [

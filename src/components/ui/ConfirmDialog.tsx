@@ -33,13 +33,13 @@ export const ConfirmDialog: React.FC<ConfirmDialogProps> = ({
       <div className="p-6 space-y-4">
         <div className="flex items-start justify-between gap-3">
           <div className="flex items-start gap-3">
-            <div className="w-10 h-10 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 flex items-center justify-center shrink-0">
-              <AlertTriangle className="w-5 h-5" aria-hidden="true" />
+            <div className="w-10 h-10 rounded-lg bg-amber-50 border border-amber-200 text-amber-800 flex items-center justify-center shrink-0">
+              <AlertTriangle className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
             </div>
             <div className="space-y-1">
               <h2
                 id="confirm-dialog-title"
-                className="text-base font-bold text-[#26343B]"
+                className="text-base font-medium text-[#26343B]"
               >
                 {title}
               </h2>
@@ -53,7 +53,7 @@ export const ConfirmDialog: React.FC<ConfirmDialogProps> = ({
             aria-label={cancelLabel}
             className="w-9 h-9 rounded-lg border border-[#E6EBE5] flex items-center justify-center text-[#68777B] hover:bg-[#F5F7F2] cursor-pointer shrink-0"
           >
-            <X className="w-4 h-4" aria-hidden="true" />
+            <X className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
           </button>
         </div>
 

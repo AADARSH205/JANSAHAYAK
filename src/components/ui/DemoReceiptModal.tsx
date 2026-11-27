@@ -67,9 +67,9 @@ export const DemoReceiptModal: React.FC<DemoReceiptModalProps> = ({
             <div>
               <h2
                 id="demo-receipt-title"
-                className="text-base md:text-lg font-bold text-[#26343B]"
+                className="text-base md:text-lg font-medium text-[#26343B]"
               >
-                JANSAHAYAK · {t.applications.receiptModal.title}
+                JanSahayak · {t.applications.receiptModal.title}
               </h2>
               <p className="text-xs text-[#68777B]">{t.meta.tagline}</p>
             </div>
@@ -81,7 +81,7 @@ export const DemoReceiptModal: React.FC<DemoReceiptModalProps> = ({
             aria-label={t.common.close}
             className="no-print w-9 h-9 rounded-lg border border-[#E6EBE5] flex items-center justify-center text-[#68777B] hover:bg-[#F5F7F2] cursor-pointer shrink-0"
           >
-            <X className="w-4 h-4" aria-hidden="true" />
+            <X className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
           </button>
         </div>
 
@@ -166,7 +166,7 @@ export const DemoReceiptModal: React.FC<DemoReceiptModalProps> = ({
 
         {/* Attached Documents List */}
         <div className="space-y-1.5">
-          <p className="text-xs font-bold uppercase tracking-wide text-[#68777B]">
+          <p className="text-xs font-medium text-[#68777B]">
             {t.applications.receiptModal.docsLabel}
           </p>
           <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2">

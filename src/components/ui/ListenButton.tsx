@@ -89,12 +89,12 @@ export const ListenButton: React.FC<ListenButtonProps> = ({
       onClick={handleToggle}
       aria-pressed={speaking}
       aria-label={speaking ? stopLabel : listenLabel}
-      className={`no-print inline-flex items-center gap-1.5 min-h-[38px] px-3 py-1.5 rounded-lg border text-xs font-semibold transition-colors cursor-pointer shrink-0 whitespace-nowrap ${styleClasses} ${className}`}
+      className={`no-print inline-flex items-center gap-2 min-h-[36px] px-3 py-1.5 rounded-lg border text-xs font-medium transition-[color,background-color,border-color,transform] duration-150 active:scale-[0.98] cursor-pointer shrink-0 whitespace-nowrap ${styleClasses} ${className}`}
     >
       {speaking ? (
-        <VolumeX className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+        <VolumeX className="w-4 h-4 shrink-0" strokeWidth={1.5} aria-hidden="true" />
       ) : (
-        <Volume2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+        <Volume2 className="w-4 h-4 shrink-0" strokeWidth={1.5} aria-hidden="true" />
       )}
       <span>{speaking ? stopLabel : listenLabel}</span>
     </button>
