@@ -1,4 +1,4 @@
-@import "tailwindcss";
+@import "tailwindcss" source("../src");
 
 @theme {
   /* Government Trust Palette - Enhanced */
@@ -79,7 +79,7 @@ html.high-contrast {
     background-color: var(--js-bg);
     color: var(--js-text);
     font-family: var(--font-sans);
-    line-height: 1.55;
+    line-height: 1.6;
   }
 
   h1, h2, h3 {
@@ -102,15 +102,15 @@ html.high-contrast {
   }
 }
 
-html.high-contrast .bg-\[#F5F7F2\] {
+html.high-contrast [class~="bg-[#F5F7F2]"] {
   background-color: #FFFFFF !important;
 }
 
-html.high-contrast .text-\[#68777B\] {
+html.high-contrast [class~="text-[#68777B]"] {
   color: #26343B !important;
 }
 
-html.high-contrast .border-\[#E6EBE5\] {
+html.high-contrast [class~="border-[#E6EBE5]"] {
   border-color: #26343B !important;
 }
 
