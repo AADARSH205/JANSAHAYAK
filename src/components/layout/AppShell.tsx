@@ -167,14 +167,14 @@ export const AppShell: React.FC<AppShellProps> = ({
     <div className="min-h-screen flex flex-col bg-[#F5F7F2] text-[#26343B] overflow-x-clip">
       {/* Top Bar */}
       <header className="sticky top-0 z-40 h-16 bg-white border-b border-[#E6EBE5]">
-        <div className="max-w-[1440px] mx-auto h-full px-3 sm:px-6 flex items-center justify-between gap-2 sm:gap-4">
+        <div className="max-w-[1440px] mx-auto h-full px-2.5 min-[360px]:px-3 sm:px-6 flex items-center justify-between gap-1.5 sm:gap-4">
           {/* Left: Mobile Drawer Trigger + Brand */}
           <div className="flex items-center gap-1.5 sm:gap-2.5 min-w-0">
             <button
               type="button"
               onClick={() => setMobileMenuOpen(true)}
               aria-label={t.nav.menu}
-              className="lg:hidden w-10 h-10 rounded-lg border border-[#E6EBE5] bg-white hover:bg-[#F5F7F2] flex items-center justify-center text-[#26343B] transition-colors cursor-pointer shrink-0"
+              className="lg:hidden w-9 h-9 min-[360px]:w-10 min-[360px]:h-10 rounded-lg border border-[#E6EBE5] bg-white hover:bg-[#F5F7F2] flex items-center justify-center text-[#26343B] transition-colors cursor-pointer shrink-0"
             >
               <Menu className="w-5 h-5" strokeWidth={1.5} aria-hidden="true" />
             </button>
@@ -182,22 +182,22 @@ export const AppShell: React.FC<AppShellProps> = ({
             <button
               type="button"
               onClick={() => onNavigate('welcome')}
-              className="flex items-center gap-2 sm:gap-2.5 text-left rounded-lg py-1 cursor-pointer shrink-0"
+              className="flex items-center gap-1.5 min-[360px]:gap-2 sm:gap-2.5 text-left rounded-lg py-1 cursor-pointer shrink-0"
             >
-              <BrandEmblem className="w-7 h-7 sm:w-8 sm:h-8 shrink-0" />
-              <span className="text-[15px] sm:text-[18px] font-semibold tracking-[-0.01em] text-[#173B35] whitespace-nowrap">
+              <BrandEmblem className="w-6 h-6 min-[360px]:w-7 min-[360px]:h-7 sm:w-8 sm:h-8 shrink-0" />
+              <span className="text-[13px] min-[360px]:text-[15px] sm:text-[18px] font-semibold tracking-[-0.01em] text-[#173B35] whitespace-nowrap">
                 JanSahayak
               </span>
             </button>
           </div>
 
           {/* Right Utility Controls */}
-          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+          <div className="flex items-center gap-1 min-[360px]:gap-1.5 sm:gap-2 shrink-0">
             {/* Language Switcher */}
             <div
               role="group"
               aria-label={t.nav.languageLabel}
-              className="flex items-center gap-0.5 sm:gap-1 p-1 bg-[#F5F7F2] rounded-lg border border-[#E6EBE5]"
+              className="flex items-center gap-0.5 sm:gap-1 p-0.5 min-[360px]:p-1 bg-[#F5F7F2] rounded-lg border border-[#E6EBE5]"
             >
               {LANGUAGES.map((lang) => {
                 const active = language === lang.code;
@@ -208,7 +208,7 @@ export const AppShell: React.FC<AppShellProps> = ({
                     onClick={() => onSelectLanguage(lang.code)}
                     aria-pressed={active}
                     aria-label={lang.label}
-                    className={`h-7 px-1.5 sm:px-2.5 rounded-md text-xs font-medium transition-colors whitespace-nowrap cursor-pointer ${
+                    className={`h-7 px-1 min-[360px]:px-1.5 sm:px-2.5 rounded-md text-[11px] min-[360px]:text-xs font-medium transition-colors whitespace-nowrap cursor-pointer ${
                       active
                         ? 'bg-[#173B35] text-white'
                         : 'text-[#68777B] hover:text-[#26343B] hover:bg-white'
@@ -237,7 +237,7 @@ export const AppShell: React.FC<AppShellProps> = ({
                 }}
                 aria-expanded={a11yOpen}
                 aria-label={t.nav.accessibilityLabel}
-                className={`h-10 sm:h-9 px-2.5 sm:px-3 rounded-lg border text-xs font-medium inline-flex items-center justify-center gap-2 cursor-pointer transition-colors ${
+                className={`h-9 min-[360px]:h-10 sm:h-9 px-2 min-[360px]:px-2.5 sm:px-3 rounded-lg border text-xs font-medium inline-flex items-center justify-center gap-2 cursor-pointer transition-colors ${
                   a11yActive
                     ? 'bg-[#173B35] border-[#173B35] text-white'
                     : 'bg-white border-[#E6EBE5] text-[#26343B] hover:bg-[#F5F7F2]'
@@ -759,7 +759,6 @@ export const AppShell: React.FC<AppShellProps> = ({
                           onNavigate('schemes');
                         }}
                         className="text-sm text-[#26343B] hover:text-[#173B35] transition-colors"
-                        aria-label={`${meta.title} schemes`}
                       >
                         {meta.title}
                       </a>

@@ -131,15 +131,15 @@ export const en: TranslationDictionary = {
     coreMessage: 'Government schemes, made simple for everyone',
     bilingualRibbonHi: 'सरकारी योजनाएँ, अब आपकी भाषा में',
     bilingualRibbonMr: 'सरकारी योजना, आता तुमच्या भाषेत',
-    /* NEW: Benefit Concierge headline */
-    heroHeading: 'Your Benefits, Our Mission',
+    /* Benefit Concierge headline */
+    heroHeading: "Find government schemes you're eligible for — in your language",
     heroSupporting:
-      "We navigate bureaucracy so you don't have to. Find verified government schemes, check eligibility, and apply with confidence — all in your language.",
-    primaryCta: 'Find My Schemes',
-    secondaryCta: 'How It Works',
-    searchPlaceholder: 'Search schemes or benefits',
+      'Discover benefits, check eligibility, prepare documents and track your applications, all in one simple place.',
+    primaryCta: 'Find Schemes for Me',
+    secondaryCta: 'Explore All Schemes',
+    searchPlaceholder: 'Search schemes',
     searchButton: 'Search',
-    trustBadges: 'Verified • 1000+ Schemes • Multilingual • Free',
+    trustBadges: 'Curated Sample Guide · Multilingual · Free to Use',
     categoriesTitle: 'Explore by Category',
     categoriesSubtitle: 'Choose what matters to you right now',
     quickEligibilityTitle: 'Not sure which scheme fits?',

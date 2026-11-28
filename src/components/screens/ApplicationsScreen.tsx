@@ -431,11 +431,11 @@ export const ApplicationsScreen: React.FC<ApplicationsScreenProps> = ({
           </div>
 
           {/* Action Buttons */}
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+          <div className="flex flex-wrap gap-2.5">
             <button
               type="button"
               onClick={() => setShowReceiptModal(true)}
-              className="h-11 px-4 rounded-lg bg-[#173B35] hover:bg-[#112C27] text-white text-xs sm:text-sm font-medium inline-flex items-center justify-center gap-2 cursor-pointer"
+              className="min-h-[44px] flex-1 min-w-[160px] px-4 rounded-lg bg-[#173B35] hover:bg-[#112C27] text-white text-xs sm:text-sm font-medium inline-flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer"
             >
               <Printer className="w-4 h-4 shrink-0" strokeWidth={1.5} aria-hidden="true" />
               <span>{t.applications.actions.viewReceipt}</span>
@@ -444,7 +444,7 @@ export const ApplicationsScreen: React.FC<ApplicationsScreenProps> = ({
             <button
               type="button"
               onClick={() => onOpenSchemeDetails(scheme.id)}
-              className="h-11 px-4 rounded-lg border border-[#E6EBE5] bg-white hover:bg-[#F5F7F2] text-[#26343B] text-xs sm:text-sm font-medium cursor-pointer"
+              className="min-h-[44px] flex-1 min-w-[150px] px-4 rounded-lg border border-[#E6EBE5] bg-white hover:bg-[#F5F7F2] text-[#26343B] text-xs sm:text-sm font-medium inline-flex items-center justify-center whitespace-nowrap cursor-pointer"
             >
               {t.applications.actions.viewScheme}
             </button>
@@ -452,7 +452,7 @@ export const ApplicationsScreen: React.FC<ApplicationsScreenProps> = ({
             <button
               type="button"
               onClick={onOpenHelp}
-              className="h-11 px-4 rounded-lg border border-[#E6EBE5] bg-white hover:bg-[#F5F7F2] text-[#21865D] text-xs sm:text-sm font-medium inline-flex items-center justify-center gap-1.5 cursor-pointer"
+              className="min-h-[44px] flex-1 min-w-[120px] px-4 rounded-lg border border-[#E6EBE5] bg-white hover:bg-[#F5F7F2] text-[#21865D] text-xs sm:text-sm font-medium inline-flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer"
             >
               <HelpCircle className="w-4 h-4 shrink-0" strokeWidth={1.5} aria-hidden="true" />
               <span>{t.applications.actions.contactHelp}</span>

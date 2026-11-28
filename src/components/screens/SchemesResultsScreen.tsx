@@ -3,6 +3,7 @@ import {
   AlertCircle,
   ArrowRight,
   CheckCircle2,
+  ChevronDown,
   ExternalLink,
   FileText,
   Filter,
@@ -66,6 +67,7 @@ export const SchemesResultsScreen: React.FC<SchemesResultsScreenProps> = ({
   const t = TRANSLATIONS[language];
   const [levelFilter, setLevelFilter] = useState<'all' | SchemeLevel>('all');
   const [statusFilter, setStatusFilter] = useState<'all' | EligibilityStatus>('all');
+  const [expandedId, setExpandedId] = useState<string | null>(null);
   const [isCalculating, setIsCalculating] = useState(false);
 
   useEffect(() => {
@@ -376,6 +378,79 @@ export const SchemesResultsScreen: React.FC<SchemesResultsScreenProps> = ({
                       ? scheme.simpleSummary[language]
                       : scheme.shortDescription[language]}
                   </p>
+                </div>
+
+                {/* Plain-language match summary + Expandable eligibility breakdown */}
+                <div className="rounded-xl bg-[#F5F7F2] border border-[#E6EBE5] px-3.5 py-2.5 space-y-2">
+                  <div className="flex items-center justify-between gap-2">
+                    <p className="text-xs font-medium text-[#173B35]">
+                      {evaluation.summary[language]}
+                    </p>
+                    {evaluation.reasons.length > 0 && (
+                      <button
+                        type="button"
+                        aria-expanded={expandedId === scheme.id}
+                        onClick={() =>
+                          setExpandedId((prev) => (prev === scheme.id ? null : scheme.id))
+                        }
+                        className="inline-flex items-center gap-1 text-xs font-semibold text-[#173B35] hover:text-[#21865D] cursor-pointer shrink-0 min-h-[32px] px-2 rounded-md"
+                      >
+                        <span>
+                          {language === 'hi'
+                            ? expandedId === scheme.id
+                              ? 'कम देखें'
+                              : 'कारण देखें'
+                            : language === 'mr'
+                            ? expandedId === scheme.id
+                              ? 'कमी पहा'
+                              : 'कारणे पहा'
+                            : expandedId === scheme.id
+                            ? 'Hide details'
+                            : 'Why this match'}
+                        </span>
+                        <ChevronDown
+                          className={`w-3.5 h-3.5 transition-transform duration-150 ${
+                            expandedId === scheme.id ? 'rotate-180' : ''
+                          }`}
+                          aria-hidden="true"
+                        />
+                      </button>
+                    )}
+                  </div>
+
+                  {expandedId === scheme.id && evaluation.reasons.length > 0 && (
+                    <div className="pt-2 border-t border-[#E6EBE5] space-y-2">
+                      <ul className="space-y-1.5">
+                        {evaluation.reasons.map((r, rIdx) => (
+                          <li
+                            key={rIdx}
+                            className="flex items-start gap-2 text-xs text-[#26343B]"
+                          >
+                            {r.met === true ? (
+                              <CheckCircle2
+                                className="w-3.5 h-3.5 text-[#21865D] shrink-0 mt-0.5"
+                                aria-hidden="true"
+                              />
+                            ) : r.met === false ? (
+                              <XCircle
+                                className="w-3.5 h-3.5 text-red-700 shrink-0 mt-0.5"
+                                aria-hidden="true"
+                              />
+                            ) : (
+                              <HelpCircle
+                                className="w-3.5 h-3.5 text-amber-700 shrink-0 mt-0.5"
+                                aria-hidden="true"
+                              />
+                            )}
+                            <span>{r.text[language]}</span>
+                          </li>
+                        ))}
+                      </ul>
+                      <p className="text-[11px] text-[#68777B]">
+                        {t.common.illustrativeNote}
+                      </p>
+                    </div>
+                  )}
                 </div>
 
                 {/* Summary grid: Benefits, Conditions, Required Docs */}

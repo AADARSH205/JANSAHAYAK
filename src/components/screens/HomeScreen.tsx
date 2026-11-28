@@ -1,4 +1,4 @@
-import React, { useState, useRef } from 'react';
+import React, { useState } from 'react';
 import {
   ArrowRight,
   CheckCircle2,
@@ -62,7 +62,6 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
 }) => {
   const t = TRANSLATIONS[language];
   const [localSearch, setLocalSearch] = useState('');
-  const howItWorksRef = useRef<HTMLDivElement>(null);
 
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
@@ -107,13 +106,13 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
       <section className="bg-white rounded-2xl border border-[#E6EBE5] card-with-shadow p-6 sm:p-8 lg:p-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
           <div className="lg:col-span-7 space-y-6">
-            {/* Trust Badges */}
-            <div className="flex items-center justify-between gap-2">
+            {/* Single-language tagline + Trust Badge */}
+            <div className="flex flex-wrap items-center justify-between gap-2">
               <p className="text-xs font-medium text-[#68777B]">
-                {t.home.bilingualRibbonHi} · {t.home.bilingualRibbonMr}
+                {t.meta.tagline}
               </p>
-              <div className="hidden sm:flex items-center gap-3 px-2.5 py-1 rounded-full bg-[#EEF2EC] border border-[#E6EBE5]">
-                <BadgeCheck className="w-3 h-3 text-[#21865D]" strokeWidth={1.5} />
+              <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-[#EEF2EC] border border-[#E6EBE5]">
+                <BadgeCheck className="w-3.5 h-3.5 text-[#21865D]" strokeWidth={1.5} aria-hidden="true" />
                 <span className="text-xs font-medium text-[#68777B]">
                   {t.home.trustBadges}
                 </span>
@@ -142,7 +141,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
 
               <button
                 type="button"
-                onClick={() => howItWorksRef.current?.scrollIntoView({ behavior: 'smooth' })}
+                onClick={() => onNavigate('schemes')}
                 className="h-12 px-6 rounded-lg border border-[#E6EBE5] bg-white hover:bg-[#F5F7F2] active:scale-[0.98] text-[#26343B] font-medium text-sm sm:text-base inline-flex items-center justify-center gap-2 transition-[background-color,transform] duration-150 cursor-pointer"
               >
                 <Info className="w-4 h-4 text-[#68777B] shrink-0" strokeWidth={1.5} aria-hidden="true" />
@@ -190,9 +189,9 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
               </div>
             </div>
 
-            <div className="flex items-center justify-between gap-2 px-1 text-xs text-[#68777B]">
-              <span className="truncate">{t.home.coreMessage}</span>
-              <span className="font-mono-tabular shrink-0">EN · हिं · म</span>
+            <div className="flex flex-wrap items-center justify-between gap-2 px-1 text-xs text-[#68777B]">
+              <span>{t.meta.tagline}</span>
+              <span className="font-mono-tabular shrink-0">{t.meta.simulatedDemoTag}</span>
             </div>
           </div>
         </div>
@@ -200,7 +199,6 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
 
       {/* NEW: How It Works - 3-Step Animated Section */}
       <section
-        ref={howItWorksRef}
         className="bg-white rounded-2xl border border-[#E6EBE5] card-with-shadow p-5 sm:p-6 lg:p-8"
         aria-labelledby="how-it-works-heading"
       >
