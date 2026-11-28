@@ -79,7 +79,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
 
   const progressSummaryText =
     docsReadyCount > 0
-      ? `${selectedScheme.title[language]} — ${t.home.continueDocsDesc
+      ? `${selectedScheme.title[language]}: ${t.home.continueDocsDesc
           .replace('{count}', String(docsReadyCount))
           .replace('{total}', String(requiredDocsCount))}`
       : hasOccupation && !wizardCompleted
@@ -88,7 +88,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
           String(Math.min(4, wizardStep + 1))
         )
       : hasProgress
-      ? `${selectedScheme.title[language]} — ${t.home.continueSchemeDesc}`
+      ? `${selectedScheme.title[language]}: ${t.home.continueSchemeDesc}`
       : t.home.continueSchemeDesc;
 
   const progressTarget: ScreenId =

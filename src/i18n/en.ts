@@ -2,7 +2,7 @@ import { TranslationDictionary } from './types';
 
 export const en: TranslationDictionary = {
   meta: {
-    pageTitle: 'JANSAHAYAK — Government Schemes, Made Simple for Everyone',
+    pageTitle: 'JANSAHAYAK: Government Schemes, Made Simple for Everyone',
     independentNotice:
       'JanSahayak is an independent hackathon prototype, not an official government portal.',
     simulatedDemoTag: 'Simulated Demo',
@@ -80,7 +80,7 @@ export const en: TranslationDictionary = {
     state: 'State Scheme',
     verifiedSource: 'Official Source',
     lastChecked: 'Last checked',
-    illustrativeNote: 'Illustrative demo estimate — verify final terms on official portal',
+    illustrativeNote: 'Illustrative demo estimate. Verify final terms on official portal.',
     loadingResults: 'Matching relevant schemes...',
     confirmResetTitle: 'Reset all demo data?',
     confirmResetBody:
@@ -132,7 +132,7 @@ export const en: TranslationDictionary = {
     bilingualRibbonHi: 'सरकारी योजनाएँ, अब आपकी भाषा में',
     bilingualRibbonMr: 'सरकारी योजना, आता तुमच्या भाषेत',
     /* Benefit Concierge headline */
-    heroHeading: "Find government schemes you're eligible for — in your language",
+    heroHeading: "Find government schemes you're eligible for, in your language",
     heroSupporting:
       'Discover benefits, check eligibility, prepare documents and track your applications, all in one simple place.',
     primaryCta: 'Find Schemes for Me',
@@ -156,34 +156,34 @@ export const en: TranslationDictionary = {
     viewApplicationsBtn: 'Open applications',
     trustTitle: 'Your privacy and trust come first',
     trustPoints: [
-      'Document checks happen locally in your browser — files never leave your device.',
+      'Document checks run locally in your browser; files never leave your device.',
       'Links connect directly to official government portals with last-checked dates.',
       'No personal Aadhaar or bank credentials are required for this demo.',
     ],
-    howItWorksKicker: 'Simple 3-Step Process',
-    howItWorksTitle: 'How It Works',
-    howItWorksSubtitle: 'We make navigating government schemes easier than ever before.',
+    howItWorksKicker: 'Three steps',
+    howItWorksTitle: 'How it works',
+    howItWorksSubtitle: 'Move from checking eligibility to preparing your documents in one flow.',
     howItWorksSteps: [
       {
         title: 'Discover',
-        desc: 'Browse through our extensive catalog or use our smart search to find schemes that match your specific needs and category.',
+        desc: 'Browse 10 sample central and state schemes by category, or search by keyword.',
       },
       {
         title: 'Verify',
-        desc: 'Answer a few simple questions to instantly check your eligibility and see matched schemes with a clear confidence score.',
+        desc: 'Answer four short steps to see which schemes match your answers and why.',
       },
       {
         title: 'Apply',
-        desc: 'Save your favorite schemes, prepare your documents locally, and get direct links to official government portals to submit your application.',
+        desc: 'Prepare required documents locally in your browser and follow the official portal link to apply.',
       },
     ],
   },
   footer: {
     categoriesTitle: 'Scheme Categories',
     disclaimerTitle: 'Official Disclaimer',
-    disclaimerText: 'JanSahayak is an independent portal for scheme discovery. It is not a government entity. Always verify details on official government portals before applying.',
+    disclaimerText: 'JanSahayak is an independent concept demo, not a government site. Confirm all details on official government portals before applying.',
     privacyTitle: 'Privacy & Data Security',
-    privacyText: 'Your data is encrypted in transit. We never store sensitive information like your Aadhaar number or bank credentials on our servers.',
+    privacyText: 'All answers and sample documents stay on your device. Nothing is sent to any server.',
     supportTitle: 'Support & Help',
     links: {
       help: 'Help Center',
@@ -205,7 +205,7 @@ export const en: TranslationDictionary = {
     quickDemoLabel: 'Quick Judge Scenarios',
     occupationPrompt: 'Which of these best describes you?',
     occupationWhy:
-      'Government welfare programs are organized around life stage and livelihood—such as farming, education, or self-employment.',
+      'Government welfare programs are organized around life stage and livelihood, such as farming, education, or self-employment.',
     occupationSimple:
       'Pick the option that best matches your main daily work or role.',
     occupations: {
@@ -513,7 +513,7 @@ export const en: TranslationDictionary = {
     },
     statuses: {
       draft: {
-        label: 'Draft — Started',
+        label: 'Draft (Started)',
         explanation:
           'You started this demo application, but required documents are not yet submitted.',
         nextAction: 'Open My Documents to attach your checklist files and submit.',
@@ -583,7 +583,7 @@ export const en: TranslationDictionary = {
     heading: 'Help & Support · JanSahayak Simplify',
     subtitle:
       'Plain-language explanations of confusing government terms, voice read-aloud, FAQs, and citizen helpdesk.',
-    simplifyTitle: 'JanSahayak Simplify — Bureaucratic Terms in Plain Words',
+    simplifyTitle: 'JanSahayak Simplify: Bureaucratic Terms in Plain Words',
     simplifySubtitle:
       'Tap Listen on any card to hear the simple explanation read aloud in your language.',
     beforeLabel: 'Complex Government Wording',
@@ -603,7 +603,7 @@ export const en: TranslationDictionary = {
       },
       {
         q: 'How does the eligibility check work?',
-        a: 'It matches your answers against simplified rules from public guidelines and clearly tells you when more verification is needed—never claiming guaranteed approval.',
+        a: 'It matches your answers against simplified rules from public guidelines and notes where more verification is needed. It never promises approval.',
       },
       {
         q: 'Will changing the language lose my form progress?',
@@ -624,9 +624,9 @@ export const en: TranslationDictionary = {
   },
   caseStudy: {
     kicker: 'UX Case Study · Pixelcraft 2026 (DS-02)',
-    title: 'JANSAHAYAK — Government Schemes, Made Simple for Everyone',
+    title: 'JANSAHAYAK: Government Schemes, Made Simple for Everyone',
     subtitle:
-      'A calm, startup-grade Indian public-service platform designed for first-time smartphone users, rural farmers, parents, and students across English, Hindi, and Marathi.',
+      'A multilingual scheme finder for first-time smartphone users, rural farmers, parents, and students in English, Hindi, and Marathi.',
     printBtn: 'Print / Save PDF',
     backToApp: 'Back to Live App',
     personaTitle: 'User Personas Tested',
