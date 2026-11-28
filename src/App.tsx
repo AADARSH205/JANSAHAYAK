@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { WifiOff } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import {
   AccessibilitySettings,
@@ -233,6 +234,21 @@ export default function App() {
     setState((prev) => ({ ...prev, activeScreen: screen }));
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
+
+  const [isOnline, setIsOnline] = useState<boolean>(() =>
+    typeof navigator !== 'undefined' ? navigator.onLine : true
+  );
+
+  useEffect(() => {
+    const onOnline = () => setIsOnline(true);
+    const onOffline = () => setIsOnline(false);
+    window.addEventListener('online', onOnline);
+    window.addEventListener('offline', onOffline);
+    return () => {
+      window.removeEventListener('online', onOnline);
+      window.removeEventListener('offline', onOffline);
+    };
+  }, []);
 
   const handleSelectLanguage = (language: Language) => {
     setState((prev) => ({
@@ -539,6 +555,22 @@ export default function App() {
         onSaveCitizenProfile={handleSaveCitizenProfile}
         onRequestResetDemo={() => setConfirmResetOpen(true)}
       >
+        {!isOnline && (
+          <div
+            role="status"
+            aria-live="polite"
+            className="mb-4 rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 flex items-center gap-3 text-sm text-amber-950"
+          >
+            <WifiOff className="w-4 h-4 text-amber-800 shrink-0" aria-hidden="true" />
+            <span className="font-medium">
+              {state.language === 'hi'
+                ? 'आप ऑफ़लाइन हैं · आपके उत्तर और दस्तावेज़ इस डिवाइस पर सुरक्षित हैं।'
+                : state.language === 'mr'
+                ? 'तुम्ही ऑफलाइन आहात · तुमची उत्तरे आणि कागदपत्रे या डिव्हाइसवर जतन आहेत.'
+                : 'You are offline · Your answers and documents are saved on this device.'}
+            </span>
+          </div>
+        )}
         <AnimatePresence mode="wait">
           <motion.div
             key={state.activeScreen}

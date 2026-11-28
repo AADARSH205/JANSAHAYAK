@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import {
   AlertTriangle,
   ArrowRight,
+  Bell,
   Check,
   CheckCircle2,
   Clock,
@@ -9,8 +10,10 @@ import {
   Copy,
   FileSearch,
   HelpCircle,
+  MessageSquare,
   Printer,
   ShieldAlert,
+  Smartphone,
   XCircle,
 } from 'lucide-react';
 import {
@@ -73,7 +76,28 @@ export const ApplicationsScreen: React.FC<ApplicationsScreenProps> = ({
   const t = TRANSLATIONS[language];
   const [copiedId, setCopiedId] = useState(false);
   const [showReceiptModal, setShowReceiptModal] = useState(false);
+  const [reminders, setReminders] = useState<{ sms: boolean; whatsapp: boolean }>(() => {
+    try {
+      const saved = window.localStorage.getItem('jansahayak_reminders_v1');
+      if (saved) return JSON.parse(saved);
+    } catch {
+      // ignore storage errors
+    }
+    return { sms: true, whatsapp: false };
+  });
   const copyTimerRef = useRef<number | null>(null);
+
+  const toggleReminder = (channel: 'sms' | 'whatsapp') => {
+    setReminders((prev) => {
+      const next = { ...prev, [channel]: !prev[channel] };
+      try {
+        window.localStorage.setItem('jansahayak_reminders_v1', JSON.stringify(next));
+      } catch {
+        // ignore
+      }
+      return next;
+    });
+  };
 
   useEffect(() => {
     return () => {
@@ -433,6 +457,63 @@ export const ApplicationsScreen: React.FC<ApplicationsScreenProps> = ({
               <HelpCircle className="w-4 h-4 shrink-0" strokeWidth={1.5} aria-hidden="true" />
               <span>{t.applications.actions.contactHelp}</span>
             </button>
+          </div>
+
+          {/* SMS & WhatsApp Reminders */}
+          <div className="pt-4 border-t border-[#E6EBE5] space-y-2.5">
+            <div className="flex items-center gap-2 text-xs font-bold text-[#26343B]">
+              <Bell className="w-4 h-4 text-[#21865D]" aria-hidden="true" />
+              <span>
+                {language === 'hi'
+                  ? 'स्थिति अपडेट रिमाइंडर (डेमो)'
+                  : language === 'mr'
+                  ? 'स्थिती अपडेट रिमाइंडर (डेमो)'
+                  : 'Status update reminders (demo)'}
+              </span>
+            </div>
+            <div className="flex flex-wrap gap-2.5">
+              <button
+                type="button"
+                role="switch"
+                aria-checked={reminders.sms}
+                onClick={() => toggleReminder('sms')}
+                className={`min-h-[44px] px-3.5 py-2 rounded-xl border text-xs font-semibold inline-flex items-center gap-2 cursor-pointer transition-colors ${
+                  reminders.sms
+                    ? 'bg-[#173B35] border-[#173B35] text-white'
+                    : 'bg-[#F5F7F2] border-[#E6EBE5] text-[#26343B]'
+                }`}
+              >
+                <Smartphone className="w-4 h-4 shrink-0" aria-hidden="true" />
+                <span>
+                  {language === 'hi'
+                    ? `SMS अलर्ट: ${reminders.sms ? 'चालू' : 'बंद'}`
+                    : language === 'mr'
+                    ? `SMS अलर्ट: ${reminders.sms ? 'सुरू' : 'बंद'}`
+                    : `SMS alerts: ${reminders.sms ? 'On' : 'Off'}`}
+                </span>
+              </button>
+
+              <button
+                type="button"
+                role="switch"
+                aria-checked={reminders.whatsapp}
+                onClick={() => toggleReminder('whatsapp')}
+                className={`min-h-[44px] px-3.5 py-2 rounded-xl border text-xs font-semibold inline-flex items-center gap-2 cursor-pointer transition-colors ${
+                  reminders.whatsapp
+                    ? 'bg-[#21865D] border-[#21865D] text-white'
+                    : 'bg-[#F5F7F2] border-[#E6EBE5] text-[#26343B]'
+                }`}
+              >
+                <MessageSquare className="w-4 h-4 shrink-0" aria-hidden="true" />
+                <span>
+                  {language === 'hi'
+                    ? `WhatsApp अपडेट: ${reminders.whatsapp ? 'चालू' : 'बंद'}`
+                    : language === 'mr'
+                    ? `WhatsApp अपडेट: ${reminders.whatsapp ? 'सुरू' : 'बंद'}`
+                    : `WhatsApp updates: ${reminders.whatsapp ? 'On' : 'Off'}`}
+                </span>
+              </button>
+            </div>
           </div>
         </section>
 
