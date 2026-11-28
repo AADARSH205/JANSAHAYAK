@@ -12,21 +12,20 @@ export const BrandEmblem: React.FC<{ className?: string }> = ({
     aria-hidden="true"
   >
     <rect width="40" height="40" rx="10" fill="#173B35" />
-    <circle cx="20" cy="20" r="11" stroke="#F2B544" strokeWidth="1.8" />
-    <circle
-      cx="20"
-      cy="20"
-      r="4"
-      fill="#21865D"
-      stroke="#FFFFFF"
-      strokeWidth="1.2"
-    />
+    {/* Minimalist open-arch shelter & guiding beacon */}
     <path
-      d="M20 8.5V13M20 27V31.5M8.5 20H13M27 20H31.5M11.9 11.9L15.1 15.1M24.9 24.9L28.1 28.1M28.1 11.9L24.9 15.1M15.1 24.9L11.9 28.1"
+      d="M11 27V18.5C11 13.8056 14.8056 10 19.5 10H20.5C25.1944 10 29 13.8056 29 18.5V27"
       stroke="#FFFFFF"
-      strokeWidth="1.5"
+      strokeWidth="2.6"
       strokeLinecap="round"
     />
+    <path
+      d="M16 27V21C16 18.7909 17.7909 17 20 17C22.2091 17 24 18.7909 24 21V27"
+      stroke="#21865D"
+      strokeWidth="2.6"
+      strokeLinecap="round"
+    />
+    <circle cx="20" cy="24.5" r="2.5" fill="#F2B544" />
   </svg>
 );
 

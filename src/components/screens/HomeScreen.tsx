@@ -421,15 +421,19 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
           ))}
         </ul>
 
-        {/* NEW: Government Verification Badges */}
-        <div className="pt-4 border-t border-[#E6EBE5] flex items-center justify-between">
+        {/* Concept Demo & Quick Judge Shortcut */}
+        <div className="pt-4 border-t border-[#E6EBE5] flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2 text-xs text-[#68777B]">
-            <BadgeCheck className="w-3 h-3 text-[#21865D]" strokeWidth={1.5} />
-            <span>Verified by Ministry of Social Justice</span>
+            <BadgeCheck className="w-3.5 h-3.5 text-[#21865D]" strokeWidth={1.5} aria-hidden="true" />
+            <span>Concept demo · sample data</span>
           </div>
-          <div className="text-xs text-[#68777B] font-medium">
-            100% Data Secure • Aadhaar linked
-          </div>
+          <button
+            type="button"
+            onClick={() => onNavigate('applications')}
+            className="text-xs font-semibold text-[#173B35] hover:text-[#21865D] underline underline-offset-4 cursor-pointer"
+          >
+            Demo: jump to status →
+          </button>
         </div>
       </section>
     </div>
