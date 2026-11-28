@@ -744,7 +744,7 @@ export const AppShell: React.FC<AppShellProps> = ({
             <div className="max-w-[1120px] mx-auto px-4 sm:px-6 lg:px-8 py-6">
               {/* Top Section: Category Index */}
               <div className="mb-6">
-                <h3 id="footer-categories-heading" className="text-xs font-bold text-[#64748B] uppercase tracking-wider mb-3">
+                <h3 id="footer-categories-heading" className="text-xs font-semibold text-[#64748B] mb-3">
                   {t.footer.categoriesTitle}
                 </h3>
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-2">
@@ -875,7 +875,7 @@ export const AppShell: React.FC<AppShellProps> = ({
                         <button
                           type="button"
                           onClick={() => onSelectLanguage(lang.code)}
-                          className={`px-2.5 py-0.5 rounded text-xs font-medium transition-all cursor-pointer ${
+                          className={`px-2.5 py-0.5 rounded text-xs font-medium transition-colors cursor-pointer ${
                             language === lang.code
                               ? 'bg-[#173B35] text-white'
                               : 'bg-[#F5F7F2] text-[#68777B] hover:bg-[#EEF2EC]'

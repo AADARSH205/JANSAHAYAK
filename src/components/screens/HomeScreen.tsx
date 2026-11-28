@@ -121,7 +121,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
             </div>
 
             <div className="space-y-3">
-              <h1 className="text-[28px] sm:text-[36px] lg:text-[42px] font-bold text-[#0F172A] tracking-[-0.02em] leading-[1.14]">
+              <h1 className="text-[28px] sm:text-[36px] lg:text-[42px] font-semibold text-[#0F172A] tracking-[-0.02em] leading-[1.14]">
                 {t.home.heroHeading}
               </h1>
               <p className="text-sm sm:text-base text-[#64748B] leading-relaxed max-w-xl">
@@ -134,7 +134,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
               <button
                 type="button"
                 onClick={onStartEligibility}
-                className="h-12 px-6 rounded-lg btn-with-seal bg-[#173B35] hover:bg-[#112C27] active:scale-[0.98] text-white font-bold text-sm sm:text-base inline-flex items-center justify-center gap-2 transition-[background-color,transform] duration-150 cursor-pointer"
+                className="h-12 px-6 rounded-lg btn-with-seal bg-[#173B35] hover:bg-[#112C27] active:scale-[0.98] text-white font-semibold text-sm sm:text-base inline-flex items-center justify-center gap-2 transition-[background-color,transform] duration-150 cursor-pointer"
               >
                 <span>{t.home.primaryCta}</span>
                 <ArrowRight className="w-4 h-4 shrink-0" strokeWidth={1.5} aria-hidden="true" />
@@ -184,6 +184,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                   src={MEDIA_ASSETS.citizenMobile}
                   alt="Indian citizens accessing schemes in their own language"
                   fallbackTitle="JanSahayak"
+                  loading="eager"
                   className="w-full h-full object-cover"
                 />
               </div>
@@ -208,7 +209,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
             <p className="text-xs font-medium text-[#68777B] mb-2">
               {t.home.howItWorksKicker}
             </p>
-            <h2 id="how-it-works-heading" className="text-xl sm:text-2xl font-bold text-[#0F172A]">
+            <h2 id="how-it-works-heading" className="text-xl sm:text-2xl font-semibold text-[#0F172A]">
               {t.home.howItWorksTitle}
             </h2>
             <p className="text-sm text-[#64748B] mt-2">
@@ -226,13 +227,13 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                 className="flex items-start gap-3 p-4 bg-[#FAFBF8] rounded-xl border border-[#E2E8F0] hover:border-[#21865D]/30 transition-colors"
               >
                 <div
-                  className="flex-shrink-0 w-8 h-8 rounded-full bg-[#173B35] text-white flex items-center justify-center font-bold text-sm"
+                  className="flex-shrink-0 w-8 h-8 rounded-full bg-[#173B35] text-white flex items-center justify-center font-semibold text-sm"
                   aria-label={`${idx + 1}`}
                 >
                   {idx + 1}
                 </div>
                 <div>
-                  <h3 className="text-sm font-bold text-[#0F172A] mb-1">
+                  <h3 className="text-sm font-semibold text-[#0F172A] mb-1">
                     {step.title}
                   </h3>
                   <p className="text-xs text-[#64748B] leading-relaxed">
@@ -254,7 +255,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
               <span className="w-2 h-2 rounded-full bg-[#F2B544]" aria-hidden="true" />
               <span>01 · 02 · 03 · 04</span>
             </div>
-            <h2 className="text-base font-bold text-[#0F172A]">
+            <h2 className="text-base font-semibold text-[#0F172A]">
               {t.home.quickEligibilityTitle}
             </h2>
             <p className="text-sm text-[#64748B] leading-relaxed">
@@ -265,7 +266,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
           <button
             type="button"
             onClick={onStartEligibility}
-            className="h-11 px-4 rounded-lg bg-gradient-to-r from-[#173B35] to-[#112C27] hover:opacity-90 text-white font-semibold text-sm inline-flex items-center justify-center gap-2 transition-opacity cursor-pointer"
+            className="h-11 px-4 rounded-lg bg-[#173B35] hover:bg-[#112C27] text-white font-semibold text-sm inline-flex items-center justify-center gap-2 transition-colors cursor-pointer"
           >
             <span>{t.home.quickEligibilityBtn}</span>
             <ArrowRight className="w-4 h-4 shrink-0" strokeWidth={1.5} aria-hidden="true" />
@@ -278,7 +279,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
           <div className="flex flex-col justify-between gap-4 sm:pr-6 sm:border-r border-[#E6EBE5]">
             <div className="space-y-2">
               <div className="flex items-center justify-between gap-2">
-                <h2 className="text-base font-bold text-[#0F172A]">
+                <h2 className="text-base font-semibold text-[#0F172A]">
                   {t.home.continueTitle}
                 </h2>
                 <span className="text-xs font-mono-tabular text-[#68777B] shrink-0">
@@ -304,14 +305,14 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
           <div className="flex flex-col justify-between gap-4 pt-5 border-t border-[#E6EBE5] sm:pt-0 sm:border-t-0">
             <div className="space-y-2">
               <div className="flex items-center justify-between gap-2">
-                <h2 className="text-base font-bold text-[#0F172A]">
+                <h2 className="text-base font-semibold text-[#0F172A]">
                   {t.home.statusSummaryTitle}
                 </h2>
               </div>
 
               {latestApp && latestAppScheme ? (
                 <div className="space-y-1.5">
-                  <p className="text-sm font-bold text-[#0F172A]">
+                  <p className="text-sm font-semibold text-[#0F172A]">
                     {latestAppScheme.title[language]}
                   </p>
                   <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs">
@@ -355,7 +356,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
       {/* Scheme Categories - Enhanced with Government Context */}
       <section className="space-y-4">
         <div className="space-y-1">
-          <h2 className="text-xl font-bold text-[#0F172A]">
+          <h2 className="text-xl font-semibold text-[#0F172A]">
             {t.home.categoriesTitle}
           </h2>
           <p className="text-sm text-[#64748B]">{t.home.categoriesSubtitle}</p>
@@ -370,7 +371,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                 key={cat}
                 type="button"
                 onClick={() => onSelectCategory(cat)}
-                className="group h-full bg-white rounded-xl border border-[#E2E8F0] hover:border-[#21865D] hover:bg-[#FAFBF8] p-4 text-left flex flex-col justify-start gap-2 transition-all cursor-pointer"
+                className="group h-full bg-white rounded-xl border border-[#E2E8F0] hover:border-[#21865D] hover:bg-[#FAFBF8] p-4 text-left flex flex-col justify-start gap-2 transition-colors cursor-pointer"
               >
                 <span className="w-5 pt-0.5 shrink-0 flex items-center justify-center">
                   <CategoryIcon

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { WifiOff } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import {
@@ -23,13 +23,54 @@ import { AppShell } from './components/layout/AppShell';
 import { ToastBanner } from './components/ToastBanner';
 import { ConfirmDialog } from './components/ui/ConfirmDialog';
 import { HomeScreen } from './components/screens/HomeScreen';
-import { EligibilityWizardScreen } from './components/screens/EligibilityWizardScreen';
-import { SchemesResultsScreen } from './components/screens/SchemesResultsScreen';
-import { SchemeDetailScreen } from './components/screens/SchemeDetailScreen';
-import { DocumentsUploadScreen } from './components/screens/DocumentsUploadScreen';
-import { ApplicationsScreen } from './components/screens/ApplicationsScreen';
-import { HelpSupportScreen } from './components/screens/HelpSupportScreen';
-import { CaseStudyScreen } from './components/screens/CaseStudyScreen';
+
+const EligibilityWizardScreen = lazy(() =>
+  import('./components/screens/EligibilityWizardScreen').then((m) => ({
+    default: m.EligibilityWizardScreen,
+  }))
+);
+const SchemesResultsScreen = lazy(() =>
+  import('./components/screens/SchemesResultsScreen').then((m) => ({
+    default: m.SchemesResultsScreen,
+  }))
+);
+const SchemeDetailScreen = lazy(() =>
+  import('./components/screens/SchemeDetailScreen').then((m) => ({
+    default: m.SchemeDetailScreen,
+  }))
+);
+const DocumentsUploadScreen = lazy(() =>
+  import('./components/screens/DocumentsUploadScreen').then((m) => ({
+    default: m.DocumentsUploadScreen,
+  }))
+);
+const ApplicationsScreen = lazy(() =>
+  import('./components/screens/ApplicationsScreen').then((m) => ({
+    default: m.ApplicationsScreen,
+  }))
+);
+const HelpSupportScreen = lazy(() =>
+  import('./components/screens/HelpSupportScreen').then((m) => ({
+    default: m.HelpSupportScreen,
+  }))
+);
+const CaseStudyScreen = lazy(() =>
+  import('./components/screens/CaseStudyScreen').then((m) => ({
+    default: m.CaseStudyScreen,
+  }))
+);
+
+const ScreenFallback = () => (
+  <div
+    role="status"
+    aria-label="Loading screen"
+    className="bg-white rounded-2xl border border-[#E6EBE5] p-6 sm:p-8 space-y-4"
+  >
+    <div className="h-5 w-40 rounded bg-[#EEF2EC]" />
+    <div className="h-8 w-3/4 rounded bg-[#EEF2EC]" />
+    <div className="h-24 w-full rounded-xl bg-[#F5F7F2]" />
+  </div>
+);
 
 const STORAGE_KEY = 'jansahayak_v4_state';
 
@@ -579,7 +620,8 @@ export default function App() {
             exit={{ opacity: 0, y: -4 }}
             transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
           >
-            {state.activeScreen === 'welcome' && (
+            <Suspense fallback={<ScreenFallback />}>
+              {state.activeScreen === 'welcome' && (
               <HomeScreen
                 language={state.language}
                 wizardStep={state.wizardStep}
@@ -766,6 +808,7 @@ export default function App() {
                 onBackToApp={() => navigateTo(previousScreen)}
               />
             )}
+            </Suspense>
           </motion.div>
         </AnimatePresence>
       </AppShell>

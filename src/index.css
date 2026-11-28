@@ -11,9 +11,7 @@
   --color-emerald-brand: #21865D;
   --color-emerald-brand-hover: #1A6E4C;
 
-  /* NEW: Government Trust Palette */
-  --color-gov-blue: #1E40AF;
-  --color-gov-blue-dark: #1E3A8A;
+  /* Neutral Ink & Soft Surface Tokens */
   --color-deep-teal: #0F766E;
   --color-warm-gray: #F8FAFC;
   --color-light-gray: #F1F5F9;
@@ -23,16 +21,12 @@
   --color-ink: #1E293B;
   --color-ink-muted: #64748B;
 
-  /* Gradients */
+  /* Civic Palette */
   --color-canvas: #F5F7F2;
   --color-surface: #FFFFFF;
   --color-surface-raised: #EEF2EC;
   --color-saffron: #F2B544;
   --color-muted: #68777B;
-
-  /* NEW Gradients for depth */
-  --gradient-trust: linear-gradient(135deg, #1E40AF 0%, #21865D 50%, #0F766E 100%);
-  --gradient-card: linear-gradient(145deg, #FFFFFF 0%, #F8FAFC 100%);
 
   --ease-civic: cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -84,6 +78,11 @@ html.high-contrast {
 
   h1, h2, h3 {
     text-wrap: balance;
+    font-weight: 600;
+  }
+
+  h1 {
+    letter-spacing: -0.02em;
   }
 
   /* Enhanced button transitions for polished feel */
@@ -183,33 +182,9 @@ html.high-contrast [class~="border-[#E6EBE5]"] {
   }
 }
 
-/* NEW: Typography enhancements */
-h1 {
-  font-size: clamp(1.75rem, 4vw, 2.5rem);
-  font-weight: 800;
-  letter-spacing: -0.02em;
-}
-
-h2 {
-  font-size: clamp(1.25rem, 2.5vw, 1.5rem);
-  font-weight: 700;
-}
-
-/* NEW: Benefit amount styling */
 .benefit-amount {
   font-size: 1.5rem;
-  font-weight: 800;
-  color: #21865D;
-}
-
-/* NEW: Category tag styling */
-.category-tag {
-  background: linear-gradient(180deg, #173B35 0%, #1F2937 100%);
-  color: white;
   font-weight: 600;
-}
-
-/* NEW: Government authenticity badges */
-.verified-badge {
-  background: linear-gradient(135deg, #1E40AF 0%, #21865D 50%, #0F766E 100%);
+  color: #21865D;
+  font-variant-numeric: tabular-nums;
 }

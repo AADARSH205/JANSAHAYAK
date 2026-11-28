@@ -34,6 +34,7 @@ interface CivicImageProps {
   alt: string;
   className?: string;
   fallbackTitle?: string;
+  loading?: 'eager' | 'lazy';
 }
 
 export const CivicImage: React.FC<CivicImageProps> = ({
@@ -41,6 +42,7 @@ export const CivicImage: React.FC<CivicImageProps> = ({
   alt,
   className = '',
   fallbackTitle = 'JANSAHAYAK',
+  loading = 'lazy',
 }) => {
   const [hasError, setHasError] = useState(false);
 
@@ -63,6 +65,8 @@ export const CivicImage: React.FC<CivicImageProps> = ({
     <img
       src={src}
       alt={alt}
+      loading={loading}
+      decoding="async"
       referrerPolicy="no-referrer"
       onError={() => setHasError(true)}
       className={className}
