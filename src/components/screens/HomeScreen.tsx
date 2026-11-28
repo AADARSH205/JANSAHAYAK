@@ -1,11 +1,12 @@
-import React, { useState } from 'react';
+import React, { useState, useRef } from 'react';
 import {
   ArrowRight,
   CheckCircle2,
   BadgeCheck,
-  Calendar,
+  Info,
   Search,
 } from 'lucide-react';
+import { motion } from 'motion/react';
 import {
   ApplicationEntry,
   Language,
@@ -61,6 +62,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
 }) => {
   const t = TRANSLATIONS[language];
   const [localSearch, setLocalSearch] = useState('');
+  const howItWorksRef = useRef<HTMLDivElement>(null);
 
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
@@ -140,10 +142,10 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
 
               <button
                 type="button"
-                onClick={() => onSearchSchemes('')}
+                onClick={() => howItWorksRef.current?.scrollIntoView({ behavior: 'smooth' })}
                 className="h-12 px-6 rounded-lg border border-[#E6EBE5] bg-white hover:bg-[#F5F7F2] active:scale-[0.98] text-[#26343B] font-medium text-sm sm:text-base inline-flex items-center justify-center gap-2 transition-[background-color,transform] duration-150 cursor-pointer"
               >
-                <Calendar className="w-4 h-4 text-[#68777B] shrink-0" strokeWidth={1.5} aria-hidden="true" />
+                <Info className="w-4 h-4 text-[#68777B] shrink-0" strokeWidth={1.5} aria-hidden="true" />
                 <span>{t.home.secondaryCta}</span>
               </button>
             </div>
@@ -192,6 +194,54 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
               <span className="font-mono-tabular shrink-0">EN · हिं · म</span>
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* NEW: How It Works - 3-Step Animated Section */}
+      <section
+        ref={howItWorksRef}
+        className="bg-white rounded-2xl border border-[#E6EBE5] card-with-shadow p-5 sm:p-6 lg:p-8"
+        aria-labelledby="how-it-works-heading"
+      >
+        <div className="space-y-6">
+          <div>
+            <p className="text-xs font-medium text-[#68777B] mb-2">
+              {t.home.howItWorksKicker}
+            </p>
+            <h2 id="how-it-works-heading" className="text-xl sm:text-2xl font-bold text-[#0F172A]">
+              {t.home.howItWorksTitle}
+            </h2>
+            <p className="text-sm text-[#64748B] mt-2">
+              {t.home.howItWorksSubtitle}
+            </p>
+          </div>
+
+          <ul className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            {t.home.howItWorksSteps.map((step, idx) => (
+              <motion.li
+                key={step.title}
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: idx * 0.1, duration: 0.4 }}
+                className="flex items-start gap-3 p-4 bg-[#FAFBF8] rounded-xl border border-[#E2E8F0] hover:border-[#21865D]/30 transition-colors"
+              >
+                <div
+                  className="flex-shrink-0 w-8 h-8 rounded-full bg-[#173B35] text-white flex items-center justify-center font-bold text-sm"
+                  aria-label={`${idx + 1}`}
+                >
+                  {idx + 1}
+                </div>
+                <div>
+                  <h3 className="text-sm font-bold text-[#0F172A] mb-1">
+                    {step.title}
+                  </h3>
+                  <p className="text-xs text-[#64748B] leading-relaxed">
+                    {step.desc}
+                  </p>
+                </div>
+              </motion.li>
+            ))}
+          </ul>
         </div>
       </section>
 

@@ -5,6 +5,7 @@ import {
   ChevronDown,
   ClipboardCheck,
   Compass,
+  ExternalLink,
   FileText,
   FolderCheck,
   HelpCircle,
@@ -740,24 +741,158 @@ export const AppShell: React.FC<AppShellProps> = ({
           </main>
 
           <footer className="border-t border-[#E6EBE5] bg-white pb-20 lg:pb-0">
-            <div className="max-w-[1120px] mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-xs text-[#68777B]">
-              <p>{t.meta.independentNotice}</p>
-              <div className="flex items-center gap-4 shrink-0">
-                <button
-                  type="button"
-                  onClick={() => onNavigate('case-study')}
-                  className="font-medium text-[#173B35] hover:underline cursor-pointer"
-                >
-                  {t.nav.caseStudy}
-                </button>
-                <button
-                  type="button"
-                  onClick={() => onNavigate('help')}
-                  className="font-medium text-[#21865D] hover:underline cursor-pointer"
-                >
-                  {t.nav.helpSupport}
-                </button>
+            <div className="max-w-[1120px] mx-auto px-4 sm:px-6 lg:px-8 py-6">
+              {/* Top Section: Category Index */}
+              <div className="mb-6">
+                <h3 id="footer-categories-heading" className="text-xs font-bold text-[#64748B] uppercase tracking-wider mb-3">
+                  {t.footer.categoriesTitle}
+                </h3>
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-2">
+                  {Object.entries(t.categories)
+                    .sort(([a], [b]) => a.localeCompare(b))
+                    .map(([cat, meta]) => (
+                      <a
+                        key={cat}
+                        href="#"
+                        onClick={(e) => {
+                          e.preventDefault();
+                          onNavigate('schemes');
+                        }}
+                        className="text-sm text-[#26343B] hover:text-[#173B35] transition-colors"
+                        aria-label={`${meta.title} schemes`}
+                      >
+                        {meta.title}
+                      </a>
+                    ))}
+                </div>
               </div>
+
+              {/* Divider */}
+              <div className="relative py-4 border-t border-[#E6EBE5] mb-6">
+                <div className="absolute inset-0 flex items-center">
+                  <div className="w-full border-t border-[#E6EBE5]"></div>
+                </div>
+              </div>
+
+              {/* Main Footer Grid */}
+              <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-8 text-xs text-[#64748B]">
+                {/* Disclaimer */}
+                <div>
+                  <h4 className="text-sm font-semibold text-[#0F172A] mb-2">
+                    {t.footer.disclaimerTitle}
+                  </h4>
+                  <p className="leading-relaxed">
+                    {t.footer.disclaimerText}
+                  </p>
+                </div>
+
+                {/* Privacy */}
+                <div>
+                  <h4 className="text-sm font-semibold text-[#0F172A] mb-2">
+                    {t.footer.privacyTitle}
+                  </h4>
+                  <p className="leading-relaxed">
+                    {t.footer.privacyText}
+                  </p>
+                </div>
+
+                {/* Support */}
+                <div>
+                  <h4 className="text-sm font-semibold text-[#0F172A] mb-2">
+                    {t.footer.supportTitle}
+                  </h4>
+                  <ul className="space-y-1.5">
+                    <li>
+                      <button
+                        type="button"
+                        onClick={() => onNavigate('help')}
+                        className="text-[#68777B] hover:text-[#173B35] hover:underline transition-colors text-left"
+                      >
+                        {t.footer.links.help}
+                      </button>
+                    </li>
+                    <li>
+                      <a
+                        href="https://jansahayak-sigma.vercel.app/faq"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-[#68777B] hover:text-[#173B35] hover:underline transition-colors flex items-center gap-1.5"
+                      >
+                        {t.footer.links.faq}
+                        <ExternalLink className="w-3 h-3" strokeWidth={1.5} />
+                      </a>
+                    </li>
+                    <li>
+                      <a
+                        href="https://jansahayak-sigma.vercel.app/contact"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-[#68777B] hover:text-[#173B35] hover:underline transition-colors flex items-center gap-1.5"
+                      >
+                        {t.footer.links.contact}
+                        <ExternalLink className="w-3 h-3" strokeWidth={1.5} />
+                      </a>
+                    </li>
+                    <li>
+                      <a
+                        href="https://jansahayak-sigma.vercel.app/privacy"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-[#68777B] hover:text-[#173B35] hover:underline transition-colors flex items-center gap-1.5"
+                      >
+                        {t.footer.links.privacy}
+                        <ExternalLink className="w-3 h-3" strokeWidth={1.5} />
+                      </a>
+                    </li>
+                    <li>
+                      <a
+                        href="https://jansahayak-sigma.vercel.app/terms"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-[#68777B] hover:text-[#173B35] hover:underline transition-colors flex items-center gap-1.5"
+                      >
+                        {t.footer.links.terms}
+                        <ExternalLink className="w-3 h-3" strokeWidth={1.5} />
+                      </a>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+
+              {/* Language Switcher at Bottom */}
+              <div className="mt-8 pt-4 border-t border-[#E6EBE5] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
+                <span className="text-xs text-[#68777B]">
+                  {t.home.trustBadges}
+                </span>
+                <div className="flex items-center gap-2">
+                  <span className="text-xs text-[#68777B]">{t.nav.languageLabel}:</span>
+                  <div className="flex gap-1">
+                    {LANGUAGES.map((lang, idx) => (
+                      <React.Fragment key={lang.code}>
+                        {idx > 0 && (
+                          <span className="text-xs text-[#E6EBE5]" aria-hidden="true">·</span>
+                        )}
+                        <button
+                          type="button"
+                          onClick={() => onSelectLanguage(lang.code)}
+                          className={`px-2.5 py-0.5 rounded text-xs font-medium transition-all cursor-pointer ${
+                            language === lang.code
+                              ? 'bg-[#173B35] text-white'
+                              : 'bg-[#F5F7F2] text-[#68777B] hover:bg-[#EEF2EC]'
+                          }`}
+                        >
+                          {lang.label}
+                        </button>
+                      </React.Fragment>
+                    ))}
+                  </div>
+                </div>
+              </div>
+
+              {/* Independent Notice */}
+              <p className="mt-4 text-xs text-[#68777B] text-center">
+                {t.meta.independentNotice}
+              </p>
             </div>
           </footer>
         </div>

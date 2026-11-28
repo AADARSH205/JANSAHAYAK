@@ -122,6 +122,26 @@ export interface TranslationDictionary {
     viewApplicationsBtn: string;
     trustTitle: string;
     trustPoints: string[];
+    trustBadges: string;
+    howItWorksKicker: string;
+    howItWorksTitle: string;
+    howItWorksSubtitle: string;
+    howItWorksSteps: { title: string; desc: string }[];
+  };
+  footer: {
+    categoriesTitle: string;
+    disclaimerTitle: string;
+    disclaimerText: string;
+    privacyTitle: string;
+    privacyText: string;
+    supportTitle: string;
+    links: {
+      help: string;
+      faq: string;
+      contact: string;
+      privacy: string;
+      terms: string;
+    };
   };
   wizard: {
     title: string;

@@ -332,7 +332,7 @@ export const SchemesResultsScreen: React.FC<SchemesResultsScreenProps> = ({
             return (
               <article
                 key={scheme.id}
-                className="bg-white rounded-2xl border border-[#E6EBE5] hover:border-[#21865D]/60 p-5 sm:p-6 transition-colors space-y-4"
+                className="bg-white rounded-2xl border border-[#E6EBE5] p-5 sm:p-6 transition-all duration-300 hover:-translate-y-1.5 hover:border-[#21865D] hover:shadow-lg space-y-4"
               >
                 {/* Top Row: Category + Level + Status */}
                 <div className="flex flex-wrap items-center justify-between gap-2.5">

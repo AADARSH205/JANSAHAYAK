@@ -160,6 +160,38 @@ export const en: TranslationDictionary = {
       'Links connect directly to official government portals with last-checked dates.',
       'No personal Aadhaar or bank credentials are required for this demo.',
     ],
+    howItWorksKicker: 'Simple 3-Step Process',
+    howItWorksTitle: 'How It Works',
+    howItWorksSubtitle: 'We make navigating government schemes easier than ever before.',
+    howItWorksSteps: [
+      {
+        title: 'Discover',
+        desc: 'Browse through our extensive catalog or use our smart search to find schemes that match your specific needs and category.',
+      },
+      {
+        title: 'Verify',
+        desc: 'Answer a few simple questions to instantly check your eligibility and see matched schemes with a clear confidence score.',
+      },
+      {
+        title: 'Apply',
+        desc: 'Save your favorite schemes, prepare your documents locally, and get direct links to official government portals to submit your application.',
+      },
+    ],
+  },
+  footer: {
+    categoriesTitle: 'Scheme Categories',
+    disclaimerTitle: 'Official Disclaimer',
+    disclaimerText: 'JanSahayak is an independent portal for scheme discovery. It is not a government entity. Always verify details on official government portals before applying.',
+    privacyTitle: 'Privacy & Data Security',
+    privacyText: 'Your data is encrypted in transit. We never store sensitive information like your Aadhaar number or bank credentials on our servers.',
+    supportTitle: 'Support & Help',
+    links: {
+      help: 'Help Center',
+      faq: 'Frequently Asked Questions',
+      contact: 'Contact Us',
+      privacy: 'Privacy Policy',
+      terms: 'Terms of Service',
+    },
   },
   wizard: {
     title: "Let's find the right schemes for you",
