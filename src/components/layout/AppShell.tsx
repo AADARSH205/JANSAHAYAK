@@ -5,7 +5,6 @@ import {
   ChevronDown,
   ClipboardCheck,
   Compass,
-  ExternalLink,
   FileText,
   FolderCheck,
   HelpCircle,
@@ -811,48 +810,40 @@ export const AppShell: React.FC<AppShellProps> = ({
                       </button>
                     </li>
                     <li>
-                      <a
-                        href="https://jansahayak-sigma.vercel.app/faq"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-[#68777B] hover:text-[#173B35] hover:underline transition-colors flex items-center gap-1.5"
+                      <button
+                        type="button"
+                        onClick={() => onNavigate('help')}
+                        className="text-[#68777B] hover:text-[#173B35] hover:underline transition-colors text-left cursor-pointer"
                       >
                         {t.footer.links.faq}
-                        <ExternalLink className="w-3 h-3" strokeWidth={1.5} />
-                      </a>
+                      </button>
                     </li>
                     <li>
-                      <a
-                        href="https://jansahayak-sigma.vercel.app/contact"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-[#68777B] hover:text-[#173B35] hover:underline transition-colors flex items-center gap-1.5"
+                      <button
+                        type="button"
+                        onClick={() => onNavigate('help')}
+                        className="text-[#68777B] hover:text-[#173B35] hover:underline transition-colors text-left cursor-pointer"
                       >
                         {t.footer.links.contact}
-                        <ExternalLink className="w-3 h-3" strokeWidth={1.5} />
-                      </a>
+                      </button>
                     </li>
                     <li>
-                      <a
-                        href="https://jansahayak-sigma.vercel.app/privacy"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-[#68777B] hover:text-[#173B35] hover:underline transition-colors flex items-center gap-1.5"
+                      <button
+                        type="button"
+                        onClick={() => onNavigate('help')}
+                        className="text-[#68777B] hover:text-[#173B35] hover:underline transition-colors text-left cursor-pointer"
                       >
                         {t.footer.links.privacy}
-                        <ExternalLink className="w-3 h-3" strokeWidth={1.5} />
-                      </a>
+                      </button>
                     </li>
                     <li>
-                      <a
-                        href="https://jansahayak-sigma.vercel.app/terms"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-[#68777B] hover:text-[#173B35] hover:underline transition-colors flex items-center gap-1.5"
+                      <button
+                        type="button"
+                        onClick={() => onNavigate('case-study')}
+                        className="text-[#68777B] hover:text-[#173B35] hover:underline transition-colors text-left cursor-pointer"
                       >
                         {t.footer.links.terms}
-                        <ExternalLink className="w-3 h-3" strokeWidth={1.5} />
-                      </a>
+                      </button>
                     </li>
                   </ul>
                 </div>

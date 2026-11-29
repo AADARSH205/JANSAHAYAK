@@ -150,6 +150,35 @@ const createInitialState = (): AppState => {
   };
 };
 
+const SAFE_IMAGE_DATA_URL = /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/;
+
+function sanitizeDocuments(
+  rawDocs: unknown
+): Partial<Record<DocumentId, UploadedDocument>> {
+  if (!rawDocs || typeof rawDocs !== 'object') return {};
+  const clean: Partial<Record<DocumentId, UploadedDocument>> = {};
+  for (const [id, value] of Object.entries(rawDocs as Record<string, unknown>)) {
+    if (!value || typeof value !== 'object') continue;
+    const doc = value as Partial<UploadedDocument>;
+    const preview =
+      typeof doc.previewDataUrl === 'string' && SAFE_IMAGE_DATA_URL.test(doc.previewDataUrl)
+        ? doc.previewDataUrl
+        : undefined;
+    if (typeof doc.fileName === 'string' && typeof doc.fileSize === 'number') {
+      clean[id as DocumentId] = {
+        ...doc,
+        id: id as DocumentId,
+        fileName: doc.fileName,
+        fileSize: doc.fileSize,
+        fileType: typeof doc.fileType === 'string' ? doc.fileType : 'application/pdf',
+        uploadedAt: typeof doc.uploadedAt === 'string' ? doc.uploadedAt : new Date().toISOString(),
+        previewDataUrl: preview,
+      };
+    }
+  }
+  return clean;
+}
+
 function loadPersistedState(): AppState {
   const fallback = createInitialState();
   const hashScreen = readScreenFromHash();
@@ -191,7 +220,7 @@ function loadPersistedState(): AppState {
         ...fallback.citizen,
         ...(parsed.citizen || {}),
       },
-      documents: parsed.documents || {},
+      documents: sanitizeDocuments(parsed.documents),
       applications: Array.isArray(parsed.applications)
         ? parsed.applications
         : fallback.applications,
